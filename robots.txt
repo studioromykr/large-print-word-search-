@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://studioromykr.github.io/large-print-word-search-/sitemap.xml

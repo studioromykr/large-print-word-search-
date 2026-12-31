@@ -764,7 +764,7 @@ body {
         <div class="store-links">
           <button type="button" class="link-btn" id="printBtn">Print This Puzzle</button>
           <a class="link-btn etsy" id="etsyListingBtn" href="https://www.etsy.com/listing/4648122803" target="_blank" rel="noopener noreferrer">Get 100-Puzzle PDF</a>
-          <a class="link-btn" href="https://www.etsy.com/shop/StudioRomyKR" target="_blank" rel="noopener noreferrer">Visit Shop</a>
+          <a class="link-btn" id="visitShopBtn" href="https://www.etsy.com/shop/StudioRomyKR" target="_blank" rel="noopener noreferrer">Visit Shop</a>
         </div>
       </section>
     </aside>
@@ -800,6 +800,7 @@ body {
       storeTitle: "Want 100 Large Print Puzzles to Print?",
       storeDesc: "Enjoy our Cozy Days collection — 130 crisp printable pages designed for relaxed reading, memory activity, and thoughtful gifting.",
       etsyListingBtn: "Get 100-Puzzle PDF",
+      visitShopBtn: "Visit Shop",
       printTitle: (label) => `StudioRomyKR Large Print Word Search — ${label} (→ · ↓ · ↘)`,
       toastFound: (w) => `Found "${w}"! 👏`,
       toastMiss: "Not quite — try another straight line!",
@@ -840,6 +841,7 @@ body {
       storeTitle: "종이로 인쇄해 푸는 100판 묶음",
       storeDesc: "Cozy Days 시니어 큰글씨 워드서치 — 130쪽 깔끔한 인쇄용 PDF로 부모님 선물이나 두뇌 활동용으로 딱이에요.",
       etsyListingBtn: "100판 PDF 보러가기",
+      visitShopBtn: "샵 둘러보기",
       printTitle: (label) => `StudioRomyKR 큰글씨 단어찾기 — ${label} (가로 → · 세로 ↓ · 대각선 ↘)`,
       toastFound: (w) => `"${w}" 찾았어요! 👏`,
       toastMiss: "아쉬워요, 다시 한 번 이어 보세요!",
@@ -921,6 +923,7 @@ body {
   const elStoreTitle = document.getElementById("storeTitle");
   const elStoreDesc = document.getElementById("storeDesc");
   const elEtsyListingBtn = document.getElementById("etsyListingBtn");
+  const elVisitShopBtn = document.getElementById("visitShopBtn");
   const elPrintBtn = document.getElementById("printBtn");
 
   function t() { return DATA[lang]; }
@@ -971,6 +974,7 @@ body {
     elStoreTitle.textContent = d.storeTitle;
     elStoreDesc.textContent = d.storeDesc;
     elEtsyListingBtn.textContent = d.etsyListingBtn;
+    elVisitShopBtn.textContent = d.visitShopBtn;
     elCelebrateTitle.textContent = d.celebrateTitle;
     elSizeBtn.textContent = bigMode ? d.sizeNormal : d.sizeBigger;
     document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
