@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free Large Print Word Search for Seniors | StudioRomyKR</title>
+<meta name="description" content="Play free, relaxing large print word search puzzles online with big easy-to-read letters, gentle colors, hints, and printable preview. Love it? Get 100 printable puzzles from StudioRomyKR on Etsy.">
+<meta property="og:title" content="Free Large Print Word Search for Seniors | StudioRomyKR">
+<meta property="og:description" content="Relaxing large print word search puzzles you can play right on your phone or tablet — free, ad-free, and easy on the eyes.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23496557'/%3E%3Crect x='10' y='10' width='44' height='44' rx='10' fill='%23FCF9F2'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='sans-serif' font-size='30' font-weight='800' fill='%23E28743'%3EW%3C/text%3E%3C/svg%3E">
+<style>
+/*
+  Celadon-sage tearoom tray (#496557 ground; dark mode #1B2620)
+  with warm ivory ceramic tiles (#FCF9F2, ink #1A251F),
+  high-contrast bold marigold direction badges, and multiply-blended
+  highlighter strokes so letters always stay sharp and readable.
+*/
+
+:root {
+  --ground: #496557;
+  --ground-deep: #3A5246;
+  --tray-edge: #658574;
+  --board-bg: #F3ECE0;
+  --tile-bg: #FCF9F2;
+  --tile-border: #D9CEBA;
+  --tile-ink: #1A251F;
+  --ink-on-ground: #F8F6EE;
+  --ink-muted: #DDE7DF;
+  --chip-bg: #F9F5EB;
+  --chip-ink: #1E2B24;
+  --chip-border: #D8CCB6;
+  --accent: #E28743;
+  --accent-ink: #FFFFFF;
+  --shadow: 0 10px 26px rgba(18, 30, 24, 0.28);
+  --tile-shadow: 0 2px 0 rgba(120, 102, 76, 0.24);
+  --letter-scale: 1;
+  --word-scale: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #1B2620;
+    --ground-deep: #131C17;
+    --tray-edge: #2F4238;
+    --board-bg: #24322B;
+    --tile-bg: #F3EDE2;
+    --tile-border: #BFB39D;
+    --tile-ink: #1A251F;
+    --ink-on-ground: #F4F1E8;
+    --ink-muted: #BAC9BF;
+    --chip-bg: #2C3D34;
+    --chip-ink: #F4F1E8;
+    --chip-border: #435A4D;
+    --accent: #EB934E;
+    --accent-ink: #1A211D;
+    --shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+    --tile-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--ground);
+  color: var(--ink-on-ground);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+body {
+  background:
+    radial-gradient(circle at 18% 0%, rgba(255, 252, 240, 0.10), transparent 46%),
+    radial-gradient(circle at 86% 100%, rgba(16, 28, 22, 0.24), transparent 48%),
+    var(--ground);
+  padding: max(10px, env(safe-area-inset-top)) 12px calc(28px + env(safe-area-inset-bottom));
+}
+
+.wrap {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(17px, 4.4vw, 27px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--ink-on-ground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  background: var(--ground-deep);
+  border: 1px solid var(--tray-edge);
+  border-radius: 999px;
+  padding: 2px;
+}
+
+.lang-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  min-height: 32px;
+  padding: 0 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.lang-btn.active {
+  background: var(--tile-bg);
+  color: var(--tile-ink);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  background: var(--ground-deep);
+  border: 1px solid var(--tray-edge);
+  color: var(--ink-on-ground);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.themes {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 1px;
+}
+
+.themes::-webkit-scrollbar { display: none; }
+
+.theme-btn {
+  appearance: none;
+  flex: 1 0 auto;
+  border: 1.5px solid var(--tray-edge);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ink-on-ground);
+  border-radius: 12px;
+  min-height: 44px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  transition: transform 110ms ease, background 140ms ease, border-color 140ms ease;
+}
+
+.theme-btn:active { transform: scale(0.97); }
+
+.theme-btn.active {
+  background: var(--tile-bg);
+  color: var(--tile-ink);
+  border-color: var(--tile-bg);
+  box-shadow: 0 4px 12px rgba(18, 30, 24, 0.22);
+}
+
+.theme-btn .done-mark {
+  display: none;
+  font-size: 13px;
+  color: #2D7A56;
+}
+
+.theme-btn.completed .done-mark { display: inline; }
+
+.main-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+
+.words-card { order: 1; }
+.board-tray { order: 2; }
+.side-panel { order: 3; }
+
+@media (min-width: 780px) {
+  .main-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+    grid-template-rows: auto 1fr;
+    gap: 16px 20px;
+  }
+  .board-tray { grid-column: 1; grid-row: 1 / span 2; order: 0; }
+  .words-card { grid-column: 2; grid-row: 1; order: 0; }
+  .side-panel { grid-column: 2; grid-row: 2; order: 0; }
+}
+
+.board-tray {
+  background: var(--board-bg);
+  border: 2px solid var(--tray-edge);
+  border-radius: 20px;
+  padding: 9px 10px 10px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.board-hint-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 2px 8px;
+  color: #9A3E08;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+@media (prefers-color-scheme: dark) {
+  .board-hint-line { color: #FFE18A; }
+}
+
+.dir-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  background: #F8CE6E;
+  border: 2px solid #D99B1E;
+  border-radius: 10px;
+  padding: 3px 7px;
+  box-shadow: 0 2px 0 rgba(120, 76, 8, 0.28);
+}
+
+.dir-arrow {
+  width: 19px;
+  height: 19px;
+  display: block;
+  color: #1F241D;
+}
+
+.grid-stage {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (min-width: 780px) {
+  .grid-stage { max-width: 490px; }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 430px) {
+  .grid { gap: 5px; }
+}
+
+.stroke-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+  mix-blend-mode: multiply;
+}
+
+.cell {
+  aspect-ratio: 1 / 1;
+  background: var(--tile-bg);
+  border: 1.5px solid var(--tile-border);
+  border-radius: 10px;
+  box-shadow: var(--tile-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-size: calc(clamp(19px, 5.4vw, 29px) * var(--letter-scale));
+  font-weight: 800;
+  color: var(--tile-ink);
+  position: relative;
+  cursor: pointer;
+  transition: transform 90ms ease, border-color 120ms ease, background 140ms ease;
+  padding: 0;
+  line-height: 1;
+}
+
+.cell.start-picked {
+  border-color: var(--accent);
+  background: #FFF2E4;
+  transform: scale(1.06);
+  z-index: 4;
+  box-shadow: 0 0 0 3px rgba(226, 135, 67, 0.35);
+}
+
+.cell.hint-pulse {
+  animation: hintPulse 0.9s ease-in-out 3;
+  border-color: #D97706;
+  background: #FEF3C7;
+}
+
+@keyframes hintPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.5); }
+  50% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(217, 119, 6, 0); }
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.ctrl-btn {
+  appearance: none;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid var(--tile-border);
+  background: var(--tile-bg);
+  color: var(--tile-ink);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 6px 4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: transform 90ms ease, background 140ms ease;
+}
+
+.ctrl-btn:active { transform: scale(0.96); }
+
+.ctrl-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.words-card {
+  background: var(--chip-bg);
+  border: 1.5px solid var(--chip-border);
+  border-radius: 16px;
+  padding: 8px 10px;
+  color: var(--chip-ink);
+  box-shadow: var(--shadow);
+}
+
+.words-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.words-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #9A3E08;
+}
+
+@media (prefers-color-scheme: dark) {
+  .words-title { color: #FFE18A; }
+}
+
+.words-progress {
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0.85;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.word-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+
+@media (min-width: 780px) {
+  .words-card { padding: 14px; border-radius: 20px; }
+  .words-title { font-size: 18px; }
+  .word-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+}
+
+.word-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 5px 3px;
+  border-radius: 9px;
+  background: rgba(120, 108, 90, 0.09);
+  border: 1.5px solid transparent;
+  font-size: calc(13px * var(--word-scale));
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: transform 180ms ease, background 180ms ease, opacity 180ms ease;
+}
+
+@media (min-width: 780px) {
+  .word-chip {
+    justify-content: space-between;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: calc(16px * var(--word-scale));
+    letter-spacing: 0.01em;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .word-chip { background: rgba(255, 255, 255, 0.08); }
+}
+
+.word-chip .chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: none;
+  background: rgba(120, 108, 90, 0.25);
+}
+
+@media (min-width: 780px) {
+  .word-chip .chip-dot { display: inline-block; width: 12px; height: 12px; }
+}
+
+.word-chip.found {
+  text-decoration: line-through;
+  text-decoration-thickness: 2.5px;
+  color: #161E19;
+  opacity: 0.96;
+  transform: scale(0.99);
+}
+
+@media (prefers-color-scheme: dark) {
+  .word-chip.found { color: #FFFFFF; }
+}
+
+.word-chip.found .chip-dot { display: inline-block; }
+
+.word-chip.is-example { text-decoration: none; }
+
+.ex-badge {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 5px;
+  background: #FFFFFF;
+  color: #B34809;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+.word-chip.hint-chip-pulse {
+  animation: hintChipPulse 0.9s ease-in-out 3;
+  border-color: #D97706 !important;
+  background: #FEF3C7 !important;
+  color: #78350F !important;
+}
+
+@keyframes hintChipPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.55); }
+  50% { transform: scale(1.06); box-shadow: 0 0 0 6px rgba(217, 119, 6, 0); }
+}
+
+.toast {
+  min-height: 22px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-on-ground);
+  text-align: center;
+  padding: 2px 10px;
+}
+
+.celebrate {
+  display: none;
+  background: #FFF6E6;
+  color: #1F2B24;
+  border: 2px solid #E28743;
+  border-radius: 18px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  animation: popIn 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.celebrate.show { display: block; }
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.celebrate-title {
+  margin: 0 0 4px;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.celebrate-desc {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  color: #46544B;
+}
+
+.celebrate-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.celebrate-store {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(154, 62, 8, 0.32);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+
+.celebrate-store-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  border-radius: 12px;
+  background: #2D6A4F;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  padding: 8px 14px;
+}
+
+.celebrate-store-note {
+  font-size: 12px;
+  color: #5C6B62;
+  margin: 0;
+}
+
+.store-card {
+  background: var(--ground-deep);
+  border: 1.5px solid var(--tray-edge);
+  border-radius: 18px;
+  padding: 14px;
+  color: var(--ink-on-ground);
+  font-size: 13.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.store-card h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--ink-on-ground);
+}
+
+.store-card p {
+  margin: 0;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.store-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--ink-on-ground);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+}
+
+.link-btn.etsy {
+  background: #FCF9F2;
+  color: #1A251F;
+  border-color: #FCF9F2;
+}
+
+.footer {
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-muted);
+  padding: 8px 0 2px;
+  opacity: 0.85;
+}
+
+.footer a {
+  color: #FFE18A;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.print-only-title { display: none; }
+
+@media print {
+  body { background: #FFFFFF !important; color: #000000 !important; padding: 16mm !important; }
+  .themes, .controls, .toast, .celebrate, .store-card, .top-right, .footer { display: none !important; }
+  .main-layout { display: block !important; }
+  .board-tray { background: #FFFFFF !important; border: 2px solid #000000 !important; box-shadow: none !important; padding: 14px !important; margin-bottom: 18px; }
+  .board-hint-line { color: #000000 !important; }
+  .cell { background: #FFFFFF !important; border: 1.2px solid #222222 !important; box-shadow: none !important; color: #000000 !important; font-size: 24px !important; }
+  .stroke-layer { display: none !important; }
+  .words-card { background: #FFFFFF !important; border: 1.5px solid #000000 !important; box-shadow: none !important; color: #000000 !important; }
+  .words-title { color: #000000 !important; }
+  .word-chip { background: #FFFFFF !important; border: 1px solid #999999 !important; color: #000000 !important; font-size: 19px !important; }
+  .word-chip.found { text-decoration: none !important; opacity: 1 !important; color: #000000 !important; }
+  .ex-badge { display: none !important; }
+  .title { color: #000000 !important; font-size: 30px !important; }
+  .print-only-title { display: block !important; font-size: 16px; margin: 4px 0 12px; color: #333333; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <h1 class="title" id="appTitle">Large Print Word Search</h1>
+    <div class="top-right">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ko">한글</button>
+      </div>
+      <div class="status-pill" id="clearCounter" aria-live="polite">Done 0</div>
+    </div>
+  </header>
+  <p class="print-only-title" id="printThemeTitle"></p>
+
+  <nav class="themes" id="themesNav" aria-label="Themes"></nav>
+
+  <main class="main-layout">
+    <section class="words-card" aria-label="Word list">
+      <div class="words-head">
+        <h2 class="words-title" id="themeHeading">Cozy Tea · Find these below</h2>
+        <span class="words-progress" id="progressText">EX 1 · 7 left</span>
+      </div>
+      <div class="word-list" id="wordList"></div>
+    </section>
+
+    <section class="board-tray" aria-label="Word search grid">
+      <div class="board-hint-line">
+        <span id="dragHintText">Draw a line, or tap first &amp; last letter</span>
+        <span class="dir-badges" aria-label="Directions: right, down, diagonal down-right">
+          <svg class="dir-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>
+          <svg class="dir-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"/><path d="M6 13l6 6 6-6"/></svg>
+          <svg class="dir-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 5.5l13 13"/><path d="M18.5 9.5v9h-9"/></svg>
+        </span>
+      </div>
+      <div class="grid-stage" id="gridStage">
+        <div class="grid" id="grid" role="grid" aria-label="8x8 word search grid"></div>
+        <svg class="stroke-layer" id="strokeLayer" aria-hidden="true"></svg>
+      </div>
+      <div class="controls">
+        <button type="button" class="ctrl-btn primary" id="hintBtn">💡 Hint</button>
+        <button type="button" class="ctrl-btn" id="sizeBtn">Bigger Text</button>
+        <button type="button" class="ctrl-btn" id="newBtn">New Grid</button>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <div class="celebrate" id="celebrate" role="status" aria-live="polite">
+        <h2 class="celebrate-title" id="celebrateTitle">All found! Wonderful job 🎉</h2>
+        <p class="celebrate-desc" id="celebrateDesc"></p>
+        <div class="celebrate-actions">
+          <button type="button" class="ctrl-btn primary" id="nextThemeBtn">Next Theme</button>
+          <button type="button" class="ctrl-btn" id="replayBtn">Play Again</button>
+        </div>
+        <div class="celebrate-store">
+          <a class="celebrate-store-btn" id="storeCtaBtn" href="https://www.etsy.com/listing/4648122803" target="_blank" rel="noopener noreferrer">Get 100 Printable Puzzles ($6.90 · Etsy)</a>
+          <p class="celebrate-store-note" id="storeCtaNote">Instant PDF download · Full solutions included</p>
+        </div>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <section class="store-card" aria-label="Printable puzzle book">
+        <h3 id="storeTitle">Want 100 Large Print Puzzles to Print?</h3>
+        <p id="storeDesc">Enjoy our Cozy Days collection — 130 crisp printable pages designed for relaxed reading, memory activity, and thoughtful gifting.</p>
+        <div class="store-links">
+          <button type="button" class="link-btn" id="printBtn">Print This Puzzle</button>
+          <a class="link-btn etsy" id="etsyListingBtn" href="https://www.etsy.com/listing/4648122803" target="_blank" rel="noopener noreferrer">Get 100-Puzzle PDF</a>
+          <a class="link-btn" href="https://www.etsy.com/shop/StudioRomyKR" target="_blank" rel="noopener noreferrer">Visit Shop</a>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    Free large print puzzles by <a href="https://www.etsy.com/shop/StudioRomyKR" target="_blank" rel="noopener noreferrer">StudioRomyKR</a> · No ads, no sign-up required
+  </footer>
+</div>
+
+<script>
+(() => {
+  const SIZE = 8;
+
+  const DATA = {
+    en: {
+      title: "Large Print Word Search",
+      dragHint: "Draw a line, or tap first & last letter",
+      hintBtn: "💡 Hint",
+      sizeBigger: "Bigger Text",
+      sizeNormal: "Normal Text",
+      newBtn: "New Grid",
+      printBtn: "Print This Puzzle",
+      nextThemeBtn: "Next Theme",
+      replayBtn: "Play Again",
+      celebrateTitle: "All found! Wonderful job 🎉",
+      doneLabel: (n) => `Done ${n}`,
+      exTag: "EX",
+      wordsHeading: (label) => `${label} · Find these below`,
+      progressLabel: (f, t, onlyEx) => onlyEx ? `EX 1 · ${t - f} left` : `${f} / ${t} found`,
+      storeBtn: "Get 100 Printable Puzzles ($6.90 · Etsy)",
+      storeNote: "Instant PDF download · Full solutions included",
+      storeTitle: "Want 100 Large Print Puzzles to Print?",
+      storeDesc: "Enjoy our Cozy Days collection — 130 crisp printable pages designed for relaxed reading, memory activity, and thoughtful gifting.",
+      etsyListingBtn: "Get 100-Puzzle PDF",
+      printTitle: (label) => `StudioRomyKR Large Print Word Search — ${label} (→ · ↓ · ↘)`,
+      toastFound: (w) => `Found "${w}"! 👏`,
+      toastMiss: "Not quite — try another straight line!",
+      toastStart: (ch) => `Picked "${ch}" — now tap the last letter.`,
+      toastLineErr: "Words go straight (→, ↓, or ↘).",
+      toastHint: (w) => `Hint: first letter of "${w}" is glowing!`,
+      toastAllDone: "You already found every word!",
+      toastNew: "Shuffled a fresh puzzle!",
+      toastBig: "Letters set to Extra Large!",
+      toastNorm: "Letters set to Large Print.",
+      toastExample: (w) => `Example: "${w}" is marked — find the rest!`,
+      celebrateDesc: (label, nextLabel) => `You finished ${label}! Ready for "${nextLabel}"?`,
+      themes: {
+        tea: { label: "Cozy Tea", words: ["TEACUP", "MUFFIN", "HONEY", "SCONE", "SUGAR", "MUG", "WARM", "TEA"], fillers: "ABCDEFGHIJKLMNOPQRSTUVWXYZ" },
+        garden: { label: "Garden", words: ["DAISY", "TULIP", "BLOOM", "ROSE", "FERN", "LILY", "MINT", "SEED"], fillers: "ABCDEFGHIJKLMNOPQRSTUVWXYZ" },
+        calm: { label: "Calm Day", words: ["QUILT", "BOOK", "LAMP", "SOFA", "RAIN", "COZY", "WALK", "NAP"], fillers: "ABCDEFGHIJKLMNOPQRSTUVWXYZ" },
+        baking: { label: "Bakery", words: ["BREAD", "COOKIE", "DONUT", "BUTTER", "CREAM", "FLOUR", "CAKE", "PIE"], fillers: "ABCDEFGHIJKLMNOPQRSTUVWXYZ" },
+        autumn: { label: "Autumn", words: ["MAPLE", "ACORN", "SCARF", "APPLE", "CIDER", "CRISP", "LEAF", "WIND"], fillers: "ABCDEFGHIJKLMNOPQRSTUVWXYZ" }
+      }
+    },
+    ko: {
+      title: "큰글씨 단어찾기",
+      dragHint: "선 긋거나, 첫·끝 글자 톡톡",
+      hintBtn: "💡 힌트",
+      sizeBigger: "글씨 더 크게",
+      sizeNormal: "기본 글씨로",
+      newBtn: "새 판 만들기",
+      printBtn: "이 판 인쇄하기",
+      nextThemeBtn: "다음 주제 풀기",
+      replayBtn: "이 주제 새 판",
+      celebrateTitle: "모두 찾았어요! 참 잘하셨어요 🎉",
+      doneLabel: (n) => `완료 ${n}판`,
+      exTag: "예시",
+      wordsHeading: (label) => `${label} · 아래에서 찾기`,
+      progressLabel: (f, t, onlyEx) => onlyEx ? `예시 1 · ${t - f}개 남음` : `${f} / ${t} 찾음`,
+      storeBtn: "인쇄용 100판 PDF 보기 ($6.90 · 엣시)",
+      storeNote: "즉시 다운로드 PDF · 정답지 포함",
+      storeTitle: "종이로 인쇄해 푸는 100판 묶음",
+      storeDesc: "Cozy Days 시니어 큰글씨 워드서치 — 130쪽 깔끔한 인쇄용 PDF로 부모님 선물이나 두뇌 활동용으로 딱이에요.",
+      etsyListingBtn: "100판 PDF 보러가기",
+      printTitle: (label) => `StudioRomyKR 큰글씨 단어찾기 — ${label} (가로 → · 세로 ↓ · 대각선 ↘)`,
+      toastFound: (w) => `"${w}" 찾았어요! 👏`,
+      toastMiss: "아쉬워요, 다시 한 번 이어 보세요!",
+      toastStart: (ch) => `"${ch}" 선택! 이제 끝 글자를 눌러 주세요.`,
+      toastLineErr: "가로(→), 세로(↓), 대각선(↘)으로 이어야 해요.",
+      toastHint: (w) => `힌트: "${w}"의 첫 글자가 반짝여요!`,
+      toastAllDone: "이미 다 찾으셨어요! 새 판을 열어 볼까요?",
+      toastNew: "새 판으로 섞었어요!",
+      toastBig: "글씨를 더 크게 키웠어요!",
+      toastNorm: "기본 큰글씨 크기로 맞췄어요.",
+      toastExample: (w) => `예시로 "${w}"를 표시했어요 — 나머지를 찾아보세요!`,
+      celebrateDesc: (label, nextLabel) => `${label} 단어들을 다 찾으셨어요! 다음은 "${nextLabel}" 어때요?`,
+      themes: {
+        tea: { label: "찻집·간식", words: ["붕어빵", "군고구마", "유자차", "수정과", "식혜", "약과", "호떡", "대추차"], fillers: "가나다라마바사아자차하맛향차떡꿀밤팥물온정봄달고소보오조두루무수우주" },
+        garden: { label: "꽃·계절", words: ["진달래", "개나리", "동백꽃", "코스모스", "벚꽃", "매화", "목련", "단풍"], fillers: "가나다라마바사아자하꽃잎풀봄빛바람달별산들강길비눈해구름솔향기이" },
+        calm: { label: "정겨운 동네", words: ["방앗간", "우체국", "목욕탕", "정류장", "시장", "약국", "빵집", "서점"], fillers: "가나다라마바사아자하길집문골목앞옆동네천산역강낮밤차소리마을웃음" },
+        baking: { label: "빵·과자", words: ["식빵", "단팥빵", "소보로", "꽈배기", "도넛", "카스텔라", "과자", "쿠키"], fillers: "가나다라마바사아자하빵집달콤버터우유밀꿀오븐아침따뜻향기맛있어요" },
+        autumn: { label: "가을날", words: ["은행잎", "고구마", "감나무", "도토리", "목도리", "가을비", "단풍", "바람"], fillers: "가나다라마바사아자하들산하늘구름달빛밤바람노을햇살산책길정원소리" }
+      }
+    }
+  };
+
+  const THEME_ORDER = ["tea", "garden", "calm", "baking", "autumn"];
+  const MARK_COLORS = [
+    "rgba(238, 126, 40, 0.68)",
+    "rgba(46, 178, 124, 0.58)",
+    "rgba(70, 134, 224, 0.56)",
+    "rgba(224, 90, 142, 0.56)",
+    "rgba(218, 166, 22, 0.62)",
+    "rgba(136, 102, 218, 0.54)",
+    "rgba(32, 176, 186, 0.58)",
+    "rgba(226, 86, 68, 0.58)"
+  ];
+  const EXAMPLE_COLOR = "rgba(244, 116, 24, 0.78)";
+  const DRAG_COLOR = "rgba(240, 104, 18, 0.74)";
+  const MARK_SOLID = ["#D96014", "#1F875D", "#2E64B5", "#B83B6C", "#A8780A", "#6042B8", "#127F8A", "#BE3A28"];
+
+  function safeGet(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function safeSet(key, val) {
+    try { localStorage.setItem(key, val); } catch (e) {}
+  }
+
+  let lang = safeGet("sr_ws_lang") === "ko" ? "ko" : "en";
+  let bigMode = safeGet("sr_ws_big_mode") === "1";
+  let currentTheme = "tea";
+  let gridData = [];
+  let placements = [];
+  let pickedStart = null;
+  let dragging = false;
+  let dragPath = [];
+  let dragPointerId = null;
+  let hintTimer = null;
+  let completedThisRound = false;
+
+  const elTitle = document.getElementById("appTitle");
+  const elDragHint = document.getElementById("dragHintText");
+  const elThemesNav = document.getElementById("themesNav");
+  const elGrid = document.getElementById("grid");
+  const elStage = document.getElementById("gridStage");
+  const elSvg = document.getElementById("strokeLayer");
+  const elWordList = document.getElementById("wordList");
+  const elThemeHeading = document.getElementById("themeHeading");
+  const elPrintTitle = document.getElementById("printThemeTitle");
+  const elProgress = document.getElementById("progressText");
+  const elToast = document.getElementById("toast");
+  const elCelebrate = document.getElementById("celebrate");
+  const elCelebrateTitle = document.getElementById("celebrateTitle");
+  const elCelebrateDesc = document.getElementById("celebrateDesc");
+  const elClearCounter = document.getElementById("clearCounter");
+  const elSizeBtn = document.getElementById("sizeBtn");
+  const elHintBtn = document.getElementById("hintBtn");
+  const elNewBtn = document.getElementById("newBtn");
+  const elNextThemeBtn = document.getElementById("nextThemeBtn");
+  const elReplayBtn = document.getElementById("replayBtn");
+  const elStoreCtaBtn = document.getElementById("storeCtaBtn");
+  const elStoreCtaNote = document.getElementById("storeCtaNote");
+  const elStoreTitle = document.getElementById("storeTitle");
+  const elStoreDesc = document.getElementById("storeDesc");
+  const elEtsyListingBtn = document.getElementById("etsyListingBtn");
+  const elPrintBtn = document.getElementById("printBtn");
+
+  function t() { return DATA[lang]; }
+
+  function playChime(kind) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const now = ctx.currentTime;
+      const notes = kind === "win" ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 880];
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now + i * 0.08);
+        gain.gain.setValueAtTime(0.001, now + i * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.11, now + i * 0.08 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.28);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.08);
+        osc.stop(now + i * 0.08 + 0.3);
+      });
+    } catch (e) {}
+  }
+
+  function showToast(msg) {
+    elToast.textContent = msg;
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => {
+      if (elToast.textContent === msg) elToast.textContent = "";
+    }, 2400);
+  }
+
+  function applyStaticCopy() {
+    const d = t();
+    document.documentElement.lang = lang;
+    elTitle.textContent = d.title;
+    elDragHint.textContent = d.dragHint;
+    elHintBtn.textContent = d.hintBtn;
+    elNewBtn.textContent = d.newBtn;
+    elPrintBtn.textContent = d.printBtn;
+    elNextThemeBtn.textContent = d.nextThemeBtn;
+    elReplayBtn.textContent = d.replayBtn;
+    elStoreCtaBtn.textContent = d.storeBtn;
+    elStoreCtaNote.textContent = d.storeNote;
+    elStoreTitle.textContent = d.storeTitle;
+    elStoreDesc.textContent = d.storeDesc;
+    elEtsyListingBtn.textContent = d.etsyListingBtn;
+    elCelebrateTitle.textContent = d.celebrateTitle;
+    elSizeBtn.textContent = bigMode ? d.sizeNormal : d.sizeBigger;
+    document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
+  }
+
+  function applySizeMode() {
+    document.documentElement.style.setProperty("--letter-scale", bigMode ? "1.14" : "1");
+    document.documentElement.style.setProperty("--word-scale", bigMode ? "1.10" : "1");
+    elSizeBtn.textContent = bigMode ? t().sizeNormal : t().sizeBigger;
+  }
+
+  function renderThemeTabs() {
+    const d = t();
+    elThemesNav.innerHTML = "";
+    THEME_ORDER.forEach((key) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "theme-btn";
+      btn.dataset.theme = key;
+      if (key === currentTheme) btn.classList.add("active");
+      if (safeGet(`sr_ws_done_${lang}_${key}`) === "1") btn.classList.add("completed");
+      const labelSpan = document.createElement("span");
+      labelSpan.textContent = d.themes[key].label;
+      const doneSpan = document.createElement("span");
+      doneSpan.className = "done-mark";
+      doneSpan.textContent = "✓";
+      btn.appendChild(labelSpan);
+      btn.appendChild(doneSpan);
+      btn.addEventListener("click", () => loadTheme(key));
+      elThemesNav.appendChild(btn);
+    });
+  }
+
+  function refreshProgressBadges() {
+    const clears = parseInt(safeGet("sr_ws_total_clears") || "0", 10) || 0;
+    elClearCounter.textContent = t().doneLabel(clears);
+    renderThemeTabs();
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  const DIRS = [
+    { dr: 0, dc: 1 },
+    { dr: 1, dc: 0 },
+    { dr: 1, dc: 1 }
+  ];
+
+  function generateBoard(langKey, themeKey) {
+    const theme = DATA[langKey].themes[themeKey];
+    const sortedWords = theme.words.slice().sort((a, b) => b.length - a.length);
+
+    for (let attempt = 0; attempt < 250; attempt++) {
+      const board = Array.from({ length: SIZE }, () => Array(SIZE).fill(""));
+      const placed = [];
+      let allOk = true;
+
+      for (const word of sortedWords) {
+        const candidates = [];
+        for (const d of shuffle(DIRS)) {
+          for (let r = 0; r < SIZE; r++) {
+            for (let c = 0; c < SIZE; c++) {
+              const er = r + d.dr * (word.length - 1);
+              const ec = c + d.dc * (word.length - 1);
+              if (er < 0 || er >= SIZE || ec < 0 || ec >= SIZE) continue;
+              let ok = true;
+              let overlaps = 0;
+              for (let k = 0; k < word.length; k++) {
+                const ch = board[r + d.dr * k][c + d.dc * k];
+                if (ch !== "" && ch !== word[k]) { ok = false; break; }
+                if (ch === word[k]) overlaps++;
+              }
+              if (ok) candidates.push({ r, c, dr: d.dr, dc: d.dc, overlaps });
+            }
+          }
+        }
+        if (!candidates.length) { allOk = false; break; }
+        const clean = candidates.filter((x) => x.overlaps === 0);
+        const pool = clean.length ? clean : candidates;
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        const cells = [];
+        for (let k = 0; k < word.length; k++) {
+          const rr = pick.r + pick.dr * k;
+          const cc = pick.c + pick.dc * k;
+          board[rr][cc] = word[k];
+          cells.push({ r: rr, c: cc });
+        }
+        placed.push({ word, cells });
+      }
+
+      if (allOk) {
+        const fillers = Array.from(theme.fillers);
+        for (let r = 0; r < SIZE; r++) {
+          for (let c = 0; c < SIZE; c++) {
+            if (!board[r][c]) board[r][c] = fillers[Math.floor(Math.random() * fillers.length)];
+          }
+        }
+        const ordered = theme.words.map((w, idx) => {
+          const foundItem = placed.find((p) => p.word === w);
+          return { word: w, cells: foundItem.cells, colorIdx: idx % MARK_COLORS.length, found: false };
+        });
+        return { board, placements: ordered };
+      }
+    }
+
+    const fillers = Array.from(theme.fillers);
+    const board = Array.from({ length: SIZE }, () =>
+      Array.from({ length: SIZE }, () => fillers[Math.floor(Math.random() * fillers.length)])
+    );
+    const ordered = theme.words.map((w, idx) => {
+      const startCol = Math.floor(Math.random() * (SIZE - w.length + 1));
+      const cells = [];
+      for (let k = 0; k < w.length; k++) {
+        board[idx][startCol + k] = w[k];
+        cells.push({ r: idx, c: startCol + k });
+      }
+      return { word: w, cells, colorIdx: idx % MARK_COLORS.length, found: false };
+    });
+    return { board, placements: ordered };
+  }
+
+  function getCellEl(r, c) {
+    return elGrid.querySelector(`.cell[data-r="${r}"][data-c="${c}"]`);
+  }
+
+  function lineBetweenCells(start, end) {
+    const dr = end.r - start.r;
+    const dc = end.c - start.c;
+    const absR = Math.abs(dr);
+    const absC = Math.abs(dc);
+    if (dr === 0 && dc === 0) return [{ r: start.r, c: start.c }];
+    if (dr === 0 || dc === 0 || absR === absC) {
+      const steps = Math.max(absR, absC);
+      const sr = dr === 0 ? 0 : dr / absR;
+      const sc = dc === 0 ? 0 : dc / absC;
+      const path = [];
+      for (let i = 0; i <= steps; i++) path.push({ r: start.r + sr * i, c: start.c + sc * i });
+      return path;
+    }
+    return null;
+  }
+
+  function renderGrid() {
+    elGrid.innerHTML = "";
+    for (let r = 0; r < SIZE; r++) {
+      for (let c = 0; c < SIZE; c++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cell";
+        btn.dataset.r = r;
+        btn.dataset.c = c;
+        btn.textContent = gridData[r][c];
+        btn.setAttribute("aria-label", `${r + 1},${c + 1} ${gridData[r][c]}`);
+        elGrid.appendChild(btn);
+      }
+    }
+  }
+
+  function renderWordList() {
+    const d = t();
+    const theme = d.themes[currentTheme];
+    elThemeHeading.textContent = d.wordsHeading(theme.label);
+    elPrintTitle.textContent = d.printTitle(theme.label);
+    elWordList.innerHTML = "";
+    let foundCount = 0;
+    let userFoundCount = 0;
+
+    placements.forEach((p, idx) => {
+      if (p.found) {
+        foundCount++;
+        if (!p.isExample) userFoundCount++;
+      }
+      const chip = document.createElement("div");
+      chip.className = "word-chip" + (p.found ? " found" : "") + (p.isExample ? " is-example" : "");
+      chip.dataset.word = p.word;
+      chip.dataset.idx = idx;
+      if (p.found) {
+        chip.style.borderColor = p.isExample ? "#C74F0A" : MARK_SOLID[p.colorIdx];
+        chip.style.background = p.isExample ? EXAMPLE_COLOR : MARK_COLORS[p.colorIdx];
+      }
+      const txt = document.createElement("span");
+      txt.textContent = p.word;
+      chip.appendChild(txt);
+      if (p.isExample) {
+        const badge = document.createElement("span");
+        badge.className = "ex-badge";
+        badge.textContent = d.exTag;
+        chip.appendChild(badge);
+      } else {
+        const dot = document.createElement("span");
+        dot.className = "chip-dot";
+        dot.style.background = p.found ? MARK_SOLID[p.colorIdx] : "";
+        chip.appendChild(dot);
+      }
+      elWordList.appendChild(chip);
+    });
+
+    const onlyEx = userFoundCount === 0 && placements.some((p) => p.isExample);
+    elProgress.textContent = d.progressLabel(foundCount, placements.length, onlyEx);
+  }
+
+  function drawStrokes() {
+    const stageRect = elStage.getBoundingClientRect();
+    if (!stageRect.width || !stageRect.height) return;
+    elSvg.setAttribute("viewBox", `0 0 ${stageRect.width} ${stageRect.height}`);
+    elSvg.innerHTML = "";
+
+    const centerOf = (cell) => {
+      const el = getCellEl(cell.r, cell.c);
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return {
+        x: r.left - stageRect.left + r.width / 2,
+        y: r.top - stageRect.top + r.height / 2,
+        size: r.width
+      };
+    };
+
+    placements.forEach((p) => {
+      if (!p.found) return;
+      const a = centerOf(p.cells[0]);
+      const b = centerOf(p.cells[p.cells.length - 1]);
+      if (!a || !b) return;
+      const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      line.setAttribute("x1", a.x);
+      line.setAttribute("y1", a.y);
+      line.setAttribute("x2", b.x);
+      line.setAttribute("y2", b.y);
+      line.setAttribute("stroke", p.isExample ? EXAMPLE_COLOR : MARK_COLORS[p.colorIdx]);
+      line.setAttribute("stroke-width", a.size * (p.isExample ? 0.82 : 0.78));
+      line.setAttribute("stroke-linecap", "round");
+      elSvg.appendChild(line);
+    });
+
+    if (dragPath.length >= 1) {
+      const a = centerOf(dragPath[0]);
+      const b = centerOf(dragPath[dragPath.length - 1]);
+      if (a && b) {
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", a.x);
+        line.setAttribute("y1", a.y);
+        line.setAttribute("x2", b.x);
+        line.setAttribute("y2", b.y);
+        line.setAttribute("stroke", DRAG_COLOR);
+        line.setAttribute("stroke-width", a.size * 0.82);
+        line.setAttribute("stroke-linecap", "round");
+        elSvg.appendChild(line);
+      }
+    }
+  }
+
+  function clearStartHighlight() {
+    elGrid.querySelectorAll(".cell.start-picked").forEach((el) => el.classList.remove("start-picked"));
+  }
+
+  function checkSelection(path) {
+    if (!path || path.length < 2) return false;
+    const str = path.map((pt) => gridData[pt.r][pt.c]).join("");
+    const rev = Array.from(str).reverse().join("");
+    const match = placements.find((p) => !p.found && (p.word === str || p.word === rev));
+    if (match) {
+      match.found = true;
+      renderWordList();
+      drawStrokes();
+      playChime("found");
+      showToast(t().toastFound(match.word));
+
+      if (placements.every((p) => p.found) && !completedThisRound) {
+        completedThisRound = true;
+        playChime("win");
+        safeSet(`sr_ws_done_${lang}_${currentTheme}`, "1");
+        const prev = parseInt(safeGet("sr_ws_total_clears") || "0", 10) || 0;
+        safeSet("sr_ws_total_clears", String(prev + 1));
+        refreshProgressBadges();
+        const nextIdx = (THEME_ORDER.indexOf(currentTheme) + 1) % THEME_ORDER.length;
+        elCelebrateDesc.textContent = t().celebrateDesc(
+          t().themes[currentTheme].label,
+          t().themes[THEME_ORDER[nextIdx]].label
+        );
+        elCelebrate.classList.add("show");
+        setTimeout(() => elCelebrate.scrollIntoView({ behavior: "smooth", block: "nearest" }), 80);
+      }
+      return true;
+    }
+    return false;
+  }
+
+  function cellFromPoint(clientX, clientY) {
+    const el = document.elementFromPoint(clientX, clientY);
+    if (!el) return null;
+    const cell = el.closest(".cell");
+    if (!cell || !elGrid.contains(cell)) return null;
+    return { r: parseInt(cell.dataset.r, 10), c: parseInt(cell.dataset.c, 10) };
+  }
+
+  elStage.addEventListener("pointerdown", (e) => {
+    const pt = cellFromPoint(e.clientX, e.clientY);
+    if (!pt) return;
+    dragging = true;
+    dragPointerId = e.pointerId;
+    dragPath = [pt];
+    elStage.setPointerCapture?.(e.pointerId);
+    drawStrokes();
+  });
+
+  elStage.addEventListener("pointermove", (e) => {
+    if (!dragging || e.pointerId !== dragPointerId) return;
+    const pt = cellFromPoint(e.clientX, e.clientY);
+    if (!pt) return;
+    const line = lineBetweenCells(dragPath[0], pt);
+    if (line) { dragPath = line; drawStrokes(); }
+  });
+
+  function finishDrag(e) {
+    if (!dragging || (dragPointerId !== null && e.pointerId !== dragPointerId)) return;
+    const path = dragPath.slice();
+    dragging = false;
+    dragPointerId = null;
+    dragPath = [];
+
+    if (path.length >= 2) {
+      clearStartHighlight();
+      pickedStart = null;
+      if (!checkSelection(path)) showToast(t().toastMiss);
+      drawStrokes();
+      return;
+    }
+
+    const pt = path[0];
+    if (!pt) { drawStrokes(); return; }
+
+    if (!pickedStart) {
+      pickedStart = pt;
+      clearStartHighlight();
+      getCellEl(pt.r, pt.c)?.classList.add("start-picked");
+      showToast(t().toastStart(gridData[pt.r][pt.c]));
+    } else if (pickedStart.r === pt.r && pickedStart.c === pt.c) {
+      clearStartHighlight();
+      pickedStart = null;
+    } else {
+      const line = lineBetweenCells(pickedStart, pt);
+      clearStartHighlight();
+      pickedStart = null;
+      if (!line) showToast(t().toastLineErr);
+      else if (!checkSelection(line)) showToast(t().toastMiss);
+    }
+    drawStrokes();
+  }
+
+  elStage.addEventListener("pointerup", finishDrag);
+  elStage.addEventListener("pointercancel", finishDrag);
+
+  function pickExampleWord(items) {
+    const longHoriz = items.find((p) => p.cells.length >= 3 && p.cells[0].r === p.cells[p.cells.length - 1].r);
+    if (longHoriz) return longHoriz;
+    const horiz = items.find((p) => p.cells.length >= 2 && p.cells[0].r === p.cells[p.cells.length - 1].r);
+    return horiz || items[0];
+  }
+
+  function loadTheme(themeKey) {
+    currentTheme = themeKey;
+    pickedStart = null;
+    dragPath = [];
+    completedThisRound = false;
+    elCelebrate.classList.remove("show");
+    clearTimeout(hintTimer);
+    const built = generateBoard(lang, themeKey);
+    gridData = built.board;
+    placements = built.placements;
+    const example = pickExampleWord(placements);
+    if (example) {
+      example.found = true;
+      example.isExample = true;
+    }
+    renderGrid();
+    renderWordList();
+    refreshProgressBadges();
+    if (example) showToast(t().toastExample(example.word));
+    requestAnimationFrame(() => {
+      drawStrokes();
+      setTimeout(drawStrokes, 120);
+    });
+  }
+
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (btn.dataset.lang === lang) return;
+      lang = btn.dataset.lang;
+      safeSet("sr_ws_lang", lang);
+      applyStaticCopy();
+      loadTheme(currentTheme);
+    });
+  });
+
+  elHintBtn.addEventListener("click", () => {
+    const target = placements.find((p) => !p.found);
+    if (!target) { showToast(t().toastAllDone); return; }
+    elGrid.querySelectorAll(".hint-pulse").forEach((el) => el.classList.remove("hint-pulse"));
+    elWordList.querySelectorAll(".hint-chip-pulse").forEach((el) => el.classList.remove("hint-chip-pulse"));
+    const first = target.cells[0];
+    const el = getCellEl(first.r, first.c);
+    const chipEl = elWordList.querySelector(`.word-chip[data-word="${target.word}"]`);
+    if (el) { void el.offsetWidth; el.classList.add("hint-pulse"); }
+    if (chipEl) { void chipEl.offsetWidth; chipEl.classList.add("hint-chip-pulse"); }
+    showToast(t().toastHint(target.word));
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => {
+      el?.classList.remove("hint-pulse");
+      chipEl?.classList.remove("hint-chip-pulse");
+    }, 3000);
+  });
+
+  elSizeBtn.addEventListener("click", () => {
+    bigMode = !bigMode;
+    safeSet("sr_ws_big_mode", bigMode ? "1" : "0");
+    applySizeMode();
+    requestAnimationFrame(drawStrokes);
+    showToast(bigMode ? t().toastBig : t().toastNorm);
+  });
+
+  elNewBtn.addEventListener("click", () => loadTheme(currentTheme));
+
+  elNextThemeBtn.addEventListener("click", () => {
+    const nextIdx = (THEME_ORDER.indexOf(currentTheme) + 1) % THEME_ORDER.length;
+    loadTheme(THEME_ORDER[nextIdx]);
+  });
+
+  elReplayBtn.addEventListener("click", () => loadTheme(currentTheme));
+  elPrintBtn.addEventListener("click", () => window.print());
+  window.addEventListener("resize", () => requestAnimationFrame(drawStrokes));
+
+  applyStaticCopy();
+  applySizeMode();
+  loadTheme("tea");
+})();
+</script>
+</body>
+</html>
