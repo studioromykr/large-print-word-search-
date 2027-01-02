@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free Shaped Word Search for Kids (Ages 4–6) — Heart, Star &amp; House | StudioRomyKR</title>
+<meta name="description" content="Try a free shaped word search for kids ages 4–6: a heart, a star, and a house filled with big lowercase letters. Only across and down, with glowing hints, a printable sheet, and confetti. From StudioRomyKR.">
+<meta property="og:title" content="Free Shaped Word Search for Kids — Heart, Star &amp; House | StudioRomyKR">
+<meta property="og:description" content="A sweet, free shaped word search sample for little ones: big lowercase letters, only → and ↓, printed or played on a phone or tablet.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F0713C'/%3E%3Crect x='10' y='10' width='44' height='44' rx='10' fill='%23FFF9EF'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='sans-serif' font-size='30' font-weight='800' fill='%23E8618A'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --page: #FFF3E2;
+  --page-2: #FFE7CB;
+  --ink: #3D2C24;
+  --ink-soft: #7A6255;
+  --card: #FFFDF8;
+  --card-edge: #F1D8BB;
+  --cream: #FFF9EF;
+  --accent: #F0713C;
+  --accent-deep: #C9521E;
+  --accent-ink: #FFFFFF;
+  --green: #2D6A4F;
+  --shadow: 0 10px 24px rgba(150, 95, 45, 0.16);
+  --tile-shadow: 0 2px 0 rgba(140, 90, 50, 0.18);
+  --k-font: 20px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #2A211C;
+    --page-2: #1E1713;
+    --ink: #FFF3E6;
+    --ink-soft: #D8C2B0;
+    --card: #34281F;
+    --card-edge: #553F2F;
+    --cream: #3B2D23;
+    --shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+    --tile-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+  }
+}
+
+/* per-shape pastel palettes (apply to the whole page while that shape is open) */
+body[data-shape="heart"] {
+  --shape-fill: #FFEFF4; --shape-stroke: #E06A8E;
+  --tile-bg: #FFF4F7; --tile-edge: #F4A9BF; --tile-ink: #4A2331;
+  --found: #E8618A; --found-edge: #C74369; --found-ink: #FFFFFF;
+  --chip-bg: #FFE3EC; --chip-edge: #F29CB4; --chip-ink: #8E2A4C;
+}
+body[data-shape="star"] {
+  --shape-fill: #FFF8DB; --shape-stroke: #D9A21B;
+  --tile-bg: #FFFBE4; --tile-edge: #EFC64B; --tile-ink: #4A3A10;
+  --found: #F2B93B; --found-edge: #C99012; --found-ink: #3D2E06;
+  --chip-bg: #FFF3C4; --chip-edge: #EFC64B; --chip-ink: #7A5A08;
+}
+body[data-shape="house"] {
+  --shape-fill: #FFF1E0; --shape-stroke: #C47A45;
+  --tile-bg: #FFF7EE; --tile-edge: #E7B58C; --tile-ink: #4A2F1C;
+  --found: #EE9A55; --found-edge: #C9742F; --found-ink: #3D2208;
+  --chip-bg: #FFE9D4; --chip-edge: #E7B58C; --chip-ink: #8A4A18;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0; padding: 0; min-height: 100%;
+  background: var(--page); color: var(--ink);
+  font-family: ui-rounded, "Nunito", "Baloo 2", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif;
+  line-height: 1.45; overflow-x: hidden;
+}
+body {
+  background:
+    radial-gradient(circle at 12% 0%, rgba(255, 255, 255, 0.75), transparent 42%),
+    radial-gradient(circle at 92% 100%, var(--page-2), transparent 52%),
+    var(--page);
+  padding: max(10px, env(safe-area-inset-top)) 12px calc(28px + env(safe-area-inset-bottom));
+}
+
+.wrap { width: 100%; max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 9px; }
+
+/* ---------- header ---------- */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.title {
+  margin: 0; font-size: clamp(18px, 4.6vw, 27px); font-weight: 800; letter-spacing: -0.02em;
+  line-height: 1.1; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.top-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.lang-toggle {
+  display: inline-flex; background: #FFFFFF; border: 2px solid var(--card-edge);
+  border-radius: 999px; padding: 2px;
+}
+.lang-btn {
+  appearance: none; border: 0; background: transparent; color: var(--ink-soft);
+  font-family: inherit; font-size: 12.5px; font-weight: 800; min-height: 32px; padding: 0 10px;
+  border-radius: 999px; cursor: pointer;
+}
+.lang-btn.active { background: var(--accent); color: var(--accent-ink); }
+
+/* ---------- shared site tabs ---------- */
+.site-tabs {
+  display: flex; gap: 4px; background: #FFFFFF; border: 2px solid var(--card-edge);
+  border-radius: 16px; padding: 4px; box-shadow: var(--shadow);
+}
+.site-tab {
+  flex: 1 1 0; min-height: 42px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 11px; text-decoration: none; font-size: 13.5px; font-weight: 800;
+  color: var(--ink-soft); padding: 4px 6px; text-align: center; white-space: nowrap;
+  transition: background 140ms ease, color 140ms ease;
+}
+.site-tab:hover { color: var(--ink); }
+.site-tab.active { background: var(--accent); color: var(--accent-ink); }
+.t-ko { display: none; }
+html[lang="ko"] .t-en { display: none; }
+html[lang="ko"] .t-ko { display: inline; }
+
+/* ---------- shape tabs ---------- */
+.shapes { display: flex; gap: 8px; }
+.shape-btn {
+  appearance: none; flex: 1 1 0; min-height: 52px; padding: 6px 8px; cursor: pointer;
+  border: 2px solid var(--card-edge); border-radius: 16px; background: #FFFFFF; color: var(--ink);
+  font-family: inherit; font-size: 15px; font-weight: 800; display: inline-flex; align-items: center;
+  justify-content: center; gap: 6px; box-shadow: var(--shadow); white-space: nowrap;
+  transition: transform 100ms ease, background 140ms ease, border-color 140ms ease;
+}
+.shape-btn:active { transform: scale(0.97); }
+.shape-btn .sh-icon { font-size: 20px; line-height: 1; color: var(--accent); }
+.shape-btn .sh-done { display: none; color: var(--green); font-size: 13px; }
+.shape-btn.completed .sh-done { display: inline; }
+.shape-btn.active { background: var(--cream); border-color: var(--accent); color: var(--accent-deep); box-shadow: 0 0 0 3px rgba(240, 113, 60, 0.18), var(--shadow); }
+body[data-shape="heart"] .shape-btn[data-shape="heart"] .sh-icon,
+body[data-shape="star"] .shape-btn[data-shape="star"] .sh-icon,
+body[data-shape="house"] .shape-btn[data-shape="house"] .sh-icon { color: inherit; }
+
+/* ---------- layout ---------- */
+.main-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-items: start; }
+.shape-card { order: 1; }
+.side-panel { order: 2; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+@media (min-width: 820px) {
+  .main-layout { grid-template-columns: minmax(0, 1.16fr) minmax(290px, 0.84fr); gap: 16px 20px; }
+  .shape-card { order: 0; grid-column: 1; }
+  .side-panel { order: 0; grid-column: 2; }
+}
+
+.shape-card {
+  background: var(--card); border: 2px solid var(--card-edge); border-radius: 24px;
+  padding: 12px 10px 12px; box-shadow: var(--shadow); min-width: 0;
+}
+.shape-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+  padding: 0 3px; margin-bottom: 4px;
+}
+.shape-theme {
+  font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--shape-stroke, var(--accent-deep)); margin: 0 0 1px;
+}
+.shape-title { margin: 0; font-size: clamp(23px, 5.4vw, 32px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: var(--ink); }
+.dir-badge {
+  flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; background: #FFE9A8;
+  border: 2px solid #E0B23C; border-radius: 999px; padding: 5px 11px; color: #4A3A10;
+  font-size: 15px; font-weight: 800; box-shadow: 0 2px 0 rgba(120, 76, 8, 0.22); white-space: nowrap;
+}
+.shape-instruction { margin: 0 3px 8px; font-size: 13.5px; font-weight: 700; color: var(--ink-soft); }
+
+/* ---------- shape stage ---------- */
+.stage {
+  position: relative; width: 100%; max-width: 520px; margin: 0 auto;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.shape-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.shape-svg .s-outer { fill: var(--shape-fill); stroke: var(--shape-stroke); stroke-width: 6.5; stroke-linejoin: round; }
+.shape-svg .s-inner { fill: none; stroke: var(--shape-stroke); stroke-width: 2; opacity: 0.9; }
+.shape-svg .s-decor .decor-door { fill: #FFFDF8; stroke: var(--shape-stroke); stroke-width: 1.7; }
+.shape-svg .s-decor .decor-line { fill: none; stroke: var(--shape-stroke); stroke-width: 1.5; stroke-linecap: round; }
+.shape-svg .s-decor .decor-fill { fill: var(--shape-stroke); }
+.tiles { position: absolute; inset: 0; }
+.k-tile {
+  appearance: none; position: absolute; padding: 0; margin: 0; display: flex; align-items: center; justify-content: center;
+  background: var(--tile-bg); border: 2px solid var(--tile-edge); border-radius: 22%;
+  color: var(--tile-ink); font-family: inherit; font-weight: 800; font-size: var(--k-font); line-height: 1;
+  box-shadow: var(--tile-shadow); cursor: pointer;
+  transition: transform 100ms ease, background 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 120ms ease;
+}
+.k-tile.found {
+  background: var(--found); border-color: var(--found-edge); color: var(--found-ink);
+  animation: tilePop 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes tilePop { 0% { transform: scale(0.86); } 60% { transform: scale(1.1); } 100% { transform: scale(1); } }
+.k-tile.picked { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(240, 113, 60, 0.4); transform: scale(1.07); z-index: 3; }
+.k-tile.drag { border-color: var(--accent); background: #FFF1E4; box-shadow: inset 0 0 0 3px var(--accent); transform: scale(1.04); z-index: 2; }
+.k-tile.hint-glow { animation: kHint 0.9s ease-in-out 3; border-color: var(--accent); z-index: 4; }
+@keyframes kHint {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(240, 113, 60, 0.55); }
+  50% { transform: scale(1.14); box-shadow: 0 0 0 9px rgba(240, 113, 60, 0); }
+}
+.k-tile.miss-shake { animation: kShake 0.36s ease 1; }
+@keyframes kShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+
+.controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 10px; padding: 0 2px; }
+@media (min-width: 520px) { .controls { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ctrl-btn {
+  appearance: none; min-height: 50px; border-radius: 15px; padding: 6px 8px; cursor: pointer;
+  border: 2px solid var(--card-edge); background: var(--cream); color: var(--ink);
+  font-family: inherit; font-size: 14.5px; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap;
+  transition: transform 90ms ease, background 140ms ease;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.ctrl-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+/* ---------- words card ---------- */
+.words-card {
+  background: var(--card); border: 2px solid var(--card-edge); border-radius: 22px;
+  padding: 12px 12px 14px; box-shadow: var(--shadow);
+}
+.words-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.words-title { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: var(--accent-deep); }
+.words-progress { font-size: 13px; font-weight: 800; color: var(--ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.words-note { margin: 2px 0 9px; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); }
+.word-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.word-chip {
+  display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 7px 10px; border-radius: 16px;
+  background: var(--chip-bg); border: 2px solid var(--chip-edge); color: var(--chip-ink);
+  font-size: 26px; font-weight: 800; letter-spacing: 0.01em; line-height: 1; cursor: pointer;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  min-width: 0;
+}
+.word-chip:active { transform: scale(0.97); }
+.word-chip .box {
+  width: 27px; height: 27px; border-radius: 8px; border: 2.5px solid var(--chip-ink);
+  background: #FFFFFF; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 19px; font-weight: 800; color: transparent; flex-shrink: 0; line-height: 1;
+}
+.word-chip .w-text { white-space: nowrap; }
+.word-chip .w-ko { display: none; font-size: 12.5px; font-weight: 800; opacity: 0.85; margin-left: auto; white-space: nowrap; }
+html[lang="ko"] .word-chip .w-ko { display: inline; }
+.word-chip.found { background: var(--found); border-color: var(--found-edge); color: var(--found-ink); }
+.word-chip.found .box { background: #FFFFFF; border-color: var(--found-edge); color: var(--found-edge); }
+.word-chip.hint-chip-pulse { animation: chipPulse 0.9s ease-in-out 3; }
+@keyframes chipPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(240, 113, 60, 0.5); }
+  50% { transform: scale(1.05); box-shadow: 0 0 0 7px rgba(240, 113, 60, 0); }
+}
+
+.toast { min-height: 22px; font-size: 14.5px; font-weight: 800; color: var(--ink); text-align: center; padding: 2px 8px; }
+
+/* ---------- banner / store ---------- */
+.banner-card {
+  background: var(--card); border: 2px solid var(--card-edge); border-radius: 22px;
+  padding: 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px;
+}
+.banner-card h2 { margin: 0; font-size: 17px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
+.banner-card p { margin: 0; font-size: 13px; font-weight: 700; color: var(--ink-soft); line-height: 1.45; }
+.celebrate-store-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 50px;
+  border-radius: 15px; background: var(--green); color: #FFFFFF; text-decoration: none;
+  font-family: inherit; font-size: 14.5px; font-weight: 800; padding: 8px 14px; text-align: center;
+  box-shadow: 0 3px 0 rgba(20, 60, 40, 0.3);
+}
+.banner-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.link-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 8px 10px;
+  border-radius: 14px; border: 2px solid var(--card-edge); background: var(--cream); color: var(--ink);
+  text-decoration: none; font-family: inherit; font-size: 13px; font-weight: 800; text-align: center;
+}
+
+.footer { text-align: center; font-size: 12px; color: var(--ink-soft); padding: 8px 0 2px; }
+.footer a { color: var(--accent-deep); text-decoration: none; font-weight: 800; }
+
+/* ---------- completion modal + confetti ---------- */
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 80; }
+.confetti i { position: absolute; top: -26px; width: 10px; height: 14px; border-radius: 2px; opacity: 0.95; animation: confettiFall linear forwards; }
+@keyframes confettiFall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  100% { transform: translate3d(var(--dx, 0px), 110vh, 0) rotate(var(--rot, 360deg)); }
+}
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 70; background: rgba(60, 35, 20, 0.5);
+  display: flex; align-items: center; justify-content: center; padding: 18px;
+}
+.modal-backdrop[hidden] { display: none; }
+.modal-card {
+  width: 100%; max-width: 420px; max-height: 92vh; overflow: auto;
+  background: var(--cream); color: var(--ink); border: 3px solid var(--accent); border-radius: 24px;
+  padding: 20px 18px 18px; text-align: center; box-shadow: 0 24px 60px rgba(60, 30, 10, 0.4);
+  animation: popIn 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes popIn { from { opacity: 0; transform: translateY(10px) scale(0.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.modal-emoji { font-size: 44px; line-height: 1; margin-bottom: 4px; }
+.modal-title { margin: 0 0 4px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+.modal-desc { margin: 0 0 14px; font-size: 14.5px; font-weight: 700; color: var(--ink-soft); }
+.modal-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.modal-actions .ctrl-btn { min-width: 120px; }
+.modal-store { margin-top: 14px; padding-top: 12px; border-top: 2px dashed var(--card-edge); display: flex; flex-direction: column; gap: 8px; }
+.modal-store-title { margin: 0; font-size: 14px; font-weight: 800; color: var(--ink); }
+.modal-store-note { margin: 0; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+.modal-shop-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 14px;
+  border: 2px solid var(--card-edge); background: #FFFFFF; color: var(--ink); text-decoration: none;
+  font-size: 13.5px; font-weight: 800; padding: 8px 12px;
+}
+
+/* ---------- print sheet ---------- */
+#printSheet { display: none; }
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  html, body { background: #FFFFFF !important; color: #000000 !important; }
+  body { padding: 0 !important; }
+  .wrap, .confetti, .modal-backdrop { display: none !important; }
+  #printSheet { display: block !important; }
+  .p-k-sheet { page-break-inside: avoid; }
+  .p-brand { font-size: 11pt; font-weight: 800; text-align: center; color: #333333; margin-bottom: 2mm; }
+  .p-theme { text-align: center; font-size: 10.5pt; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 1mm; }
+  .p-title { text-align: center; font-size: 26pt; font-weight: 800; margin: 0 0 1mm; }
+  .p-sub { text-align: center; font-size: 12pt; margin: 0 0 2mm; color: #333333; }
+  .p-shape { display: block; width: 122mm; max-width: 100%; margin: 2mm auto 0; }
+  .p-shape .p-outer { fill: #FFFFFF; stroke: #000000; stroke-width: 6; stroke-linejoin: round; }
+  .p-shape .p-inner { fill: none; stroke: #000000; stroke-width: 1.8; }
+  .p-shape .p-decor .decor-door { fill: #FFFFFF; stroke: #000000; stroke-width: 1.5; }
+  .p-shape .p-decor .decor-line { fill: none; stroke: #000000; stroke-width: 1.3; stroke-linecap: round; }
+  .p-shape .p-decor .decor-fill { fill: #000000; }
+  .p-shape .p-tile { fill: #FFFFFF; stroke: #000000; stroke-width: 1.6; }
+  .p-shape .p-letter { fill: #000000; font-weight: 800; text-anchor: middle; }
+  .p-words-title { font-size: 13pt; font-weight: 800; margin: 5mm 0 2mm 2mm; }
+  .p-words { list-style: none; display: flex; flex-wrap: wrap; gap: 4mm 10mm; padding: 0; margin: 0 0 0 4mm; font-size: 21pt; font-weight: 800; }
+  .p-words li { display: flex; align-items: center; gap: 3mm; }
+  .p-box { display: inline-block; width: 5.5mm; height: 5.5mm; border: 1.5pt solid #000000; border-radius: 1.6mm; }
+  .p-foot { font-size: 9.5pt; text-align: center; color: #555555; margin-top: 6mm; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .confetti { display: none; }
+  .k-tile.found, .k-tile.hint-glow, .word-chip.hint-chip-pulse, .modal-card { animation: none !important; }
+}
+</style>
+</head>
+<body data-shape="heart">
+<div class="wrap">
+  <header class="topbar">
+    <h1 class="title" id="appTitle">Shaped Word Search for Kids</h1>
+    <div class="top-right">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ko">한글</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="site-tabs" aria-label="Free puzzles">
+    <a class="site-tab" href="./"><span class="t-en">Word Search</span><span class="t-ko">단어찾기</span></a>
+    <a class="site-tab" href="sudoku.html"><span class="t-en">Sudoku</span><span class="t-ko">스도쿠</span></a>
+    <a class="site-tab active" href="kids.html" aria-current="page"><span class="t-en">Kids Shapes</span><span class="t-ko">어린이 모양</span></a>
+  </nav>
+
+  <nav class="shapes" id="shapeTabs" aria-label="Shapes"></nav>
+
+  <main class="main-layout">
+    <section class="shape-card" aria-label="Puzzle">
+      <div class="shape-head">
+        <div>
+          <p class="shape-theme" id="shapeTheme">Love &amp; Care</p>
+          <h2 class="shape-title" id="shapeTitle">Sweet Heart</h2>
+        </div>
+        <div class="dir-badge" id="dirBadge">→ ↓ only!</div>
+      </div>
+      <p class="shape-instruction" id="instruction">Tap the first letter, then the last letter of each word.</p>
+      <div class="stage" id="stage" data-shape="heart">
+        <svg class="shape-svg" id="shapeSvg" aria-hidden="true"></svg>
+        <div class="tiles" id="tiles" role="group" aria-label="Letter tiles"></div>
+      </div>
+      <div class="controls">
+        <button type="button" class="ctrl-btn primary" id="hintBtn">💡 Hint</button>
+        <button type="button" class="ctrl-btn" id="resetBtn">↺ Start Over</button>
+        <button type="button" class="ctrl-btn" id="nextBtn">Next Shape →</button>
+        <button type="button" class="ctrl-btn" id="printBtn">🖨 Print</button>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <section class="words-card" aria-label="Words to find">
+        <div class="words-head">
+          <h2 class="words-title" id="wordsTitle">Find these words!</h2>
+          <span class="words-progress" id="progressText">0 / 5 found</span>
+        </div>
+        <p class="words-note" id="wordsNote">Tick a box when you find it!</p>
+        <div class="word-list" id="wordList"></div>
+      </section>
+
+      <section class="banner-card" aria-label="Full shaped word search book">
+        <h2 id="bannerTitle">Get all 40 Shaped Puzzles + Answer Keys</h2>
+        <p id="bannerDesc">10 cute shapes · Ages 4–6 · lowercase letters · instant PDF download</p>
+        <a class="celebrate-store-btn" id="bannerCta" href="https://www.etsy.com/listing/4652415611/shaped-word-search-ages-4-6-40-lowercase" target="_blank" rel="noopener noreferrer">Get all 40 Shaped Puzzles + Answer Keys — $3.90 on Etsy</a>
+        <div class="banner-links">
+          <a class="link-btn" id="shopLink" href="https://www.etsy.com/shop/StudioRomyKR" target="_blank" rel="noopener noreferrer">Visit StudioRomyKR Shop</a>
+          <a class="link-btn" id="sudokuLink" href="sudoku.html">Play free Sudoku →</a>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+</div>
+
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal-card">
+    <div class="modal-emoji" aria-hidden="true">🎉</div>
+    <h2 class="modal-title" id="modalTitle">You found all the words! 🎉</h2>
+    <p class="modal-desc" id="modalDesc"></p>
+    <div class="modal-actions">
+      <button type="button" class="ctrl-btn primary" id="modalNextBtn">Next Shape →</button>
+      <button type="button" class="ctrl-btn" id="modalCloseBtn">Close</button>
+    </div>
+    <div class="modal-store">
+      <p class="modal-store-title" id="modalStoreTitle">Want the whole book?</p>
+      <a class="celebrate-store-btn" id="modalStoreBtn" href="https://www.etsy.com/listing/4652415611/shaped-word-search-ages-4-6-40-lowercase" target="_blank" rel="noopener noreferrer">Get all 40 Shaped Puzzles + Answer Keys — $3.90 on Etsy</a>
+      <p class="modal-store-note" id="modalStoreNote">Instant PDF download · 10 cute shapes · Ages 4–6</p>
+      <a class="modal-shop-btn" id="modalShopBtn" href="https://www.etsy.com/shop/StudioRomyKR" target="_blank" rel="noopener noreferrer">Visit StudioRomyKR Shop</a>
+    </div>
+  </div>
+</div>
+
+<div id="printSheet" aria-hidden="true"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var DATA = {"SHAPES":{"heart":{"vb":[489.5,443.7],"outer":"M244.7 108.6 L244.2 103.6 L241.7 92.7 L235.8 77.1 L225.6 58.9 L210.5 40.4 L190.6 24.1 L166.5 11.9 L139.2 5.6 L110.4 6.2 L81.9 13.9 L55.5 28.5 L33.2 48.8 L16.6 73.7 L7.0 101.7 L5.0 131.3 L10.9 161.3 L24.1 190.8 L43.7 219.3 L68.3 246.6 L96.0 272.8 L124.9 297.8 L153.2 322.0 L179.0 345.2 L201.1 367.3 L218.7 387.6 L231.3 405.5 L239.3 420.3 L243.3 431.1 L244.6 437.4 L244.8 438.7 L245.3 434.9 L247.8 426.3 L253.7 413.4 L263.9 396.9 L279.0 377.7 L298.9 356.4 L323.0 333.8 L350.3 310.0 L379.1 285.4 L407.6 259.8 L434.0 233.1 L456.3 205.2 L472.9 176.2 L482.5 146.3 L484.5 116.4 L478.6 87.4 L465.4 60.8 L445.8 38.0 L421.2 20.4 L393.5 9.2 L364.6 5.0 L336.4 7.9 L310.5 17.3 L288.4 31.8 L270.8 49.6 L258.2 68.2 L250.3 85.3 L246.2 98.8 L244.9 106.9 Z","inner":"M244.7 111.9 L244.2 107.1 L241.8 96.4 L236.1 81.3 L226.2 63.7 L211.5 45.7 L192.2 29.8 L168.8 18.0 L142.3 11.9 L114.3 12.5 L86.6 20.0 L61.0 34.1 L39.4 53.9 L23.3 78.1 L13.9 105.2 L12.0 133.9 L17.7 163.1 L30.5 191.7 L49.6 219.4 L73.4 245.9 L100.3 271.3 L128.4 295.6 L155.8 319.1 L180.9 341.7 L202.4 363.0 L219.4 382.8 L231.7 400.2 L239.4 414.5 L243.3 425.0 L244.6 431.1 L244.8 432.3 L245.3 428.7 L247.7 420.3 L253.4 407.8 L263.3 391.8 L278.0 373.1 L297.3 352.5 L320.7 330.5 L347.2 307.5 L375.2 283.6 L402.9 258.7 L428.5 232.8 L450.1 205.7 L466.2 177.5 L475.6 148.5 L477.5 119.5 L471.8 91.4 L459.0 65.5 L439.9 43.4 L416.1 26.3 L389.2 15.4 L361.1 11.3 L333.7 14.2 L308.6 23.3 L287.1 37.4 L270.1 54.6 L257.8 72.7 L250.1 89.3 L246.2 102.4 L244.9 110.3 Z","decor":"","cols":9,"rows":9,"cell":46.0,"ax":306.0,"ay":642.0,"offX":-61.247,"offY":644.913,"nameEn":"Heart","nameKo":"하트","icon":"♥"},"star":{"vb":[455.1,433.3],"outer":"M227.5 5.0 L139.5 117.8 L5.0 166.7 L85.1 285.3 L90.0 428.3 L227.5 388.8 L365.1 428.3 L370.0 285.3 L450.1 166.7 L315.6 117.8 Z","inner":"M227.5 12.0 L142.2 121.5 L11.7 168.9 L89.4 283.9 L94.1 422.6 L227.5 384.3 L361.0 422.6 L365.7 283.9 L443.4 168.9 L312.9 121.5 Z","decor":"","cols":13,"rows":13,"cell":36.0,"ax":306.0,"ay":640.0,"offX":-78.453,"offY":645.0,"nameEn":"Star","nameKo":"별","icon":"★"},"house":{"vb":[502.0,448.0],"outer":"M19.0 443.0 L483.0 443.0 L483.0 127.0 L497.0 127.0 L415.0 92.3 L415.0 55.0 L427.0 55.0 L427.0 27.0 L365.0 27.0 L365.0 55.0 L377.0 55.0 L377.0 76.3 L251.0 23.0 L5.0 127.0 L19.0 127.0 Z","inner":"M26.0 436.0 L476.0 436.0 L476.0 120.0 L473.0 122.1 L408.0 97.0 L408.0 48.0 L420.0 48.0 L420.0 34.0 L372.0 34.0 L372.0 48.0 L384.0 48.0 L384.0 86.8 L251.0 30.6 L29.0 122.1 L26.0 120.0 Z","decor":"<rect x=\"226.0\" y=\"369.0\" width=\"50\" height=\"68\" rx=\"21\" class=\"decor-door\"/><rect x=\"238.0\" y=\"393.0\" width=\"23\" height=\"30\" rx=\"5\" class=\"decor-line\"/><circle cx=\"267.5\" cy=\"401.0\" r=\"2.6\" class=\"decor-fill\"/><rect x=\"97.0\" y=\"381.0\" width=\"40\" height=\"40\" rx=\"4\" class=\"decor-door\"/><line x1=\"117.0\" y1=\"382.0\" x2=\"117.0\" y2=\"420.0\" class=\"decor-line\"/><line x1=\"98.0\" y1=\"401.0\" x2=\"136.0\" y2=\"401.0\" class=\"decor-line\"/><line x1=\"92.0\" y1=\"422.0\" x2=\"142.0\" y2=\"422.0\" class=\"decor-line\"/><rect x=\"365.0\" y=\"381.0\" width=\"40\" height=\"40\" rx=\"4\" class=\"decor-door\"/><line x1=\"385.0\" y1=\"382.0\" x2=\"385.0\" y2=\"420.0\" class=\"decor-line\"/><line x1=\"366.0\" y1=\"401.0\" x2=\"404.0\" y2=\"401.0\" class=\"decor-line\"/><line x1=\"360.0\" y1=\"422.0\" x2=\"410.0\" y2=\"422.0\" class=\"decor-line\"/><circle cx=\"435.0\" cy=\"19.0\" r=\"7.2\" class=\"decor-door\"/><circle cx=\"450.0\" cy=\"14.0\" r=\"4.8\" class=\"decor-door\"/>","cols":8,"rows":5,"cell":44.0,"ax":306.0,"ay":522.0,"offX":-55.0,"offY":655.0,"nameEn":"House","nameKo":"집","icon":"⌂"}},"PUZZLES":[{"id":"heart","number":1,"shape":"heart","title":"Sweet Heart","titleKo":"달콤한 하트","theme":"Love & Care","themeKo":"사랑과 마음","cols":9,"rows":9,"words":["hug","mom","dad","kind","love"],"wordsKo":{"hug":"안아주기","mom":"엄마","dad":"아빠","kind":"다정한","love":"사랑"},"mask":[".........",".##...##.","####.####","#########",".#######.","..#####..","...###...","....#....","........."],"grid":[["","","","","","","","",""],["","u","t","","","","d","a",""],["l","o","v","e","","e","d","a","d"],["k","g","m","t","k","i","n","d","b"],["","e","o","h","d","a","g","b",""],["","","m","u","h","u","s","",""],["","","","g","m","t","","",""],["","","","","l","","","",""],["","","","","","","","",""]],"placements":{"hug":{"r":4,"c":3,"dir":"down"},"mom":{"r":3,"c":2,"dir":"down"},"dad":{"r":2,"c":6,"dir":"across"},"kind":{"r":3,"c":4,"dir":"across"},"love":{"r":2,"c":0,"dir":"across"}}},{"id":"star","number":2,"shape":"star","title":"Night Sky","titleKo":"별빛 밤하늘","theme":"Starlight","themeKo":"반짝반짝 별","cols":13,"rows":13,"words":["sun","sky","moon","star","glow"],"wordsKo":{"sun":"해","sky":"하늘","moon":"달","star":"별","glow":"반짝임"},"mask":[".............","......#......","......#......",".....###.....","...#######...","..#########..","...#######...","...#######...","...#######...","...#######...","...#.....#...",".............","............."],"grid":[["","","","","","","","","","","","",""],["","","","","","","u","","","","","",""],["","","","","","","s","","","","","",""],["","","","","","h","c","r","","","","",""],["","","","g","a","u","e","s","k","y","","",""],["","","t","m","s","n","o","s","t","a","r","",""],["","","","t","u","g","o","n","n","e","","",""],["","","","l","n","l","b","o","p","e","","",""],["","","","e","h","o","t","u","s","u","","",""],["","","","c","i","w","m","o","o","n","","",""],["","","","e","","","","","","p","","",""],["","","","","","","","","","","","",""],["","","","","","","","","","","","",""]],"placements":{"sun":{"r":5,"c":4,"dir":"down"},"sky":{"r":4,"c":7,"dir":"across"},"moon":{"r":9,"c":6,"dir":"across"},"star":{"r":5,"c":7,"dir":"across"},"glow":{"r":6,"c":5,"dir":"down"}}},{"id":"house","number":3,"shape":"house","title":"My Cozy Home","titleKo":"우리 집","theme":"Home","themeKo":"아늑한 집","cols":8,"rows":5,"words":["bed","rug","cup","cat","door","home"],"wordsKo":{"bed":"침대","rug":"양탄자","cup":"컵","cat":"고양이","door":"문","home":"집"},"mask":["########","########","########","########","########"],"grid":[["m","s","a","d","g","c","u","p"],["c","i","d","o","c","p","t","n"],["r","u","g","o","a","k","e","a"],["b","e","d","r","t","b","s","r"],["g","p","s","t","h","o","m","e"]],"placements":{"bed":{"r":3,"c":0,"dir":"across"},"rug":{"r":2,"c":0,"dir":"across"},"cup":{"r":0,"c":5,"dir":"across"},"cat":{"r":1,"c":4,"dir":"down"},"door":{"r":0,"c":3,"dir":"down"},"home":{"r":4,"c":4,"dir":"across"}}}]};
+  var SHAPES = DATA.SHAPES;
+  var PUZZLES = DATA.PUZZLES;
+  var SHOP_URL = "https://www.etsy.com/shop/StudioRomyKR";
+  var ETSY_URL = "https://www.etsy.com/listing/4652415611/shaped-word-search-ages-4-6-40-lowercase";
+  var FOUND_KEY = "sr_kids_found_v1";
+
+  var DATA_I18N = {
+    en: {
+      docTitle: "Free Shaped Word Search for Kids (Ages 4–6) — Heart, Star & House | StudioRomyKR",
+      title: "Shaped Word Search for Kids",
+      instruction: "Tap the first letter, then the last letter of each word. You can also draw a line!",
+      dirBadge: "→ ↓ only!",
+      hintBtn: "💡 Hint",
+      resetBtn: "↺ Start Over",
+      nextBtn: "Next Shape →",
+      printBtn: "🖨 Print",
+      wordsTitle: "Find these words!",
+      wordsNote: "Tick a box when you find it! Tap a word to see its first letter.",
+      progress: function (f, t) { return f + " / " + t + " found"; },
+      toastFound: function (w) { return 'Found "' + w + '"! 👏'; },
+      toastMiss: "Not quite — try again!",
+      toastLineErr: "Words go across (→) or down (↓).",
+      toastStart: function (ch) { return 'Picked "' + ch + '" — now tap the last letter.'; },
+      toastHint: function (w) { return 'Look for the glowing letter of "' + w + '"!'; },
+      toastAllDone: "You already found every word!",
+      toastReset: "Cleared — start again!",
+      modalTitle: "You found all the words! 🎉",
+      modalDesc: function (title, count) { return title + " · " + count + " words found!"; },
+      modalNext: "Next Shape →",
+      modalClose: "Close",
+      modalStoreTitle: "Want the whole book?",
+      modalStoreBtn: "Get all 40 Shaped Puzzles + Answer Keys — $3.90 on Etsy",
+      modalStoreNote: "Instant PDF download · 10 cute shapes · Ages 4–6",
+      modalShopBtn: "Visit StudioRomyKR Shop",
+      bannerTitle: "Get all 40 Shaped Puzzles + Answer Keys",
+      bannerDesc: "10 cute shapes · Ages 4–6 · lowercase letters · instant PDF download",
+      bannerCta: "Get all 40 Shaped Puzzles + Answer Keys — $3.90 on Etsy",
+      shopLink: "Visit StudioRomyKR Shop",
+      sudokuLink: "Play free Sudoku →",
+      footer: 'Free shaped word search sample by <a href="' + SHOP_URL + '" target="_blank" rel="noopener noreferrer">StudioRomyKR</a> · No ads, no sign-up required',
+      printBrand: "StudioRomyKR · Shaped Word Search for Kids",
+      printSub: "Find each word, then color the picture!",
+      printWordsTitle: "Find these words!",
+      printFoot: "Free sample · studioromykr.github.io/large-print-word-search-",
+      printAnswerHint: "→ and ↓ only"
+    },
+    ko: {
+      docTitle: "무료 어린이 모양 워드서치 (4–6세) — 하트·별·집 | StudioRomyKR",
+      title: "어린이 모양 단어찾기",
+      instruction: "단어의 첫 글자와 마지막 글자를 차례로 눌러 보세요. 선을 그어도 돼요!",
+      dirBadge: "→ ↓ 만!",
+      hintBtn: "💡 힌트",
+      resetBtn: "↺ 처음부터",
+      nextBtn: "다음 모양 →",
+      printBtn: "🖨 인쇄",
+      wordsTitle: "이 단어를 찾아보세요!",
+      wordsNote: "찾으면 네모에 체크! 단어를 누르면 첫 글자가 반짝여요.",
+      progress: function (f, t) { return t + "개 중 " + f + "개 찾음"; },
+      toastFound: function (w) { return '"' + w + '" 찾았어요! 👏'; },
+      toastMiss: "아쉬워요, 다시 한 번!",
+      toastLineErr: "단어는 가로(→)나 세로(↓)로만 있어요.",
+      toastStart: function (ch) { return '"' + ch + '" 선택! 이제 마지막 글자를 눌러 주세요.'; },
+      toastHint: function (w) { return '"' + w + '"의 첫 글자가 반짝여요!'; },
+      toastAllDone: "이미 단어를 다 찾았어요!",
+      toastReset: "지웠어요 — 다시 시작해 보세요!",
+      modalTitle: "단어를 모두 찾았어요! 🎉",
+      modalDesc: function (title, count) { return title + " · " + count + "개 단어 완성!"; },
+      modalNext: "다음 모양 →",
+      modalClose: "닫기",
+      modalStoreTitle: "책으로도 만나 볼까요?",
+      modalStoreBtn: "모양 워드서치 40판 + 정답지 — $3.90 · 엣시",
+      modalStoreNote: "즉시 다운로드 PDF · 10가지 모양 · 4–6세",
+      modalShopBtn: "StudioRomyKR 샵 둘러보기",
+      bannerTitle: "모양 워드서치 40판 + 정답지",
+      bannerDesc: "10가지 모양 · 4–6세 · 100% 소문자 · 즉시 다운로드 PDF",
+      bannerCta: "40판 전체 보기 — $3.90 · 엣시",
+      shopLink: "샵 둘러보기",
+      sudokuLink: "무료 스도쿠 놀러가기 →",
+      footer: 'StudioRomyKR 무료 어린이 모양 단어찾기 체험판 · 광고 없음, 가입 없음',
+      printBrand: "StudioRomyKR · 어린이 모양 단어찾기",
+      printSub: "단어를 찾고 그림에 색칠해 보세요!",
+      printWordsTitle: "이 단어를 찾아보세요!",
+      printFoot: "무료 체험판 · studioromykr.github.io/large-print-word-search-",
+      printAnswerHint: "→ ↓ 만"
+    }
+  };
+
+  function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  var lang = safeGet("sr_kids_lang") === "ko" ? "ko" : "en";
+  var idx = 0;
+  (function () {
+    var savedShape = safeGet("sr_kids_shape_v1");
+    for (var i = 0; i < PUZZLES.length; i++) if (PUZZLES[i].id === savedShape) idx = i;
+  })();
+  var foundMap = {};      // shape id -> array of found words
+  var tileAt = {};        // "r,c" -> tile object
+  var tiles = [];
+  var pickedStart = null;
+  var dragging = false;
+  var dragPointerId = null;
+  var dragPath = [];
+  var hintTimer = null;
+  var missTimer = null;
+
+  var elTitle = document.getElementById("appTitle");
+  var elShapeTabs = document.getElementById("shapeTabs");
+  var elShapeTheme = document.getElementById("shapeTheme");
+  var elShapeTitle = document.getElementById("shapeTitle");
+  var elDirBadge = document.getElementById("dirBadge");
+  var elInstruction = document.getElementById("instruction");
+  var elStage = document.getElementById("stage");
+  var elShapeSvg = document.getElementById("shapeSvg");
+  var elTiles = document.getElementById("tiles");
+  var elHintBtn = document.getElementById("hintBtn");
+  var elResetBtn = document.getElementById("resetBtn");
+  var elNextBtn = document.getElementById("nextBtn");
+  var elPrintBtn = document.getElementById("printBtn");
+  var elToast = document.getElementById("toast");
+  var elWordsTitle = document.getElementById("wordsTitle");
+  var elWordsNote = document.getElementById("wordsNote");
+  var elProgress = document.getElementById("progressText");
+  var elWordList = document.getElementById("wordList");
+  var elBannerTitle = document.getElementById("bannerTitle");
+  var elBannerDesc = document.getElementById("bannerDesc");
+  var elBannerCta = document.getElementById("bannerCta");
+  var elShopLink = document.getElementById("shopLink");
+  var elSudokuLink = document.getElementById("sudokuLink");
+  var elFooter = document.getElementById("footer");
+  var elConfetti = document.getElementById("confetti");
+  var elModal = document.getElementById("modal");
+  var elModalTitle = document.getElementById("modalTitle");
+  var elModalDesc = document.getElementById("modalDesc");
+  var elModalNext = document.getElementById("modalNextBtn");
+  var elModalClose = document.getElementById("modalCloseBtn");
+  var elModalStoreTitle = document.getElementById("modalStoreTitle");
+  var elModalStoreBtn = document.getElementById("modalStoreBtn");
+  var elModalStoreNote = document.getElementById("modalStoreNote");
+  var elModalShopBtn = document.getElementById("modalShopBtn");
+  var elPrintSheet = document.getElementById("printSheet");
+
+  function t() { return DATA_I18N[lang]; }
+  function cur() { return PUZZLES[idx]; }
+  function curShape() { return SHAPES[cur().shape]; }
+
+  /* ---------- persisted found words ---------- */
+  function loadFound() {
+    var raw = safeGet(FOUND_KEY);
+    foundMap = {};
+    if (!raw) return;
+    try {
+      var obj = JSON.parse(raw);
+      if (obj && typeof obj === "object") foundMap = obj;
+    } catch (e) { foundMap = {}; }
+  }
+  function saveFound() { safeSet(FOUND_KEY, JSON.stringify(foundMap)); }
+  function foundSet(pzId) {
+    if (!Array.isArray(foundMap[pzId])) foundMap[pzId] = [];
+    return foundMap[pzId];
+  }
+  /* ---------- audio ---------- */
+  function playChime(kind) {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      var ctx = new AC();
+      var now = ctx.currentTime;
+      var notes = kind === "win" ? [523.25, 659.25, 783.99, 1046.5] : kind === "found" ? [587.33, 880] : [660];
+      notes.forEach(function (freq, i) {
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now + i * 0.08);
+        gain.gain.setValueAtTime(0.001, now + i * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.1, now + i * 0.08 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.26);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now + i * 0.08);
+        osc.stop(now + i * 0.08 + 0.28);
+      });
+    } catch (e) {}
+  }
+
+  function showToast(msg) {
+    elToast.textContent = msg;
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () {
+      if (elToast.textContent === msg) elToast.textContent = "";
+    }, 2800);
+  }
+
+  /* ---------- static copy ---------- */
+  function applyStaticCopy() {
+    var d = t();
+    document.documentElement.lang = lang;
+    document.title = d.docTitle;
+    elTitle.textContent = d.title;
+    elInstruction.textContent = d.instruction;
+    elDirBadge.textContent = d.dirBadge;
+    elHintBtn.textContent = d.hintBtn;
+    elResetBtn.textContent = d.resetBtn;
+    elNextBtn.textContent = d.nextBtn;
+    elPrintBtn.textContent = d.printBtn;
+    elWordsTitle.textContent = d.wordsTitle;
+    elWordsNote.textContent = d.wordsNote;
+    elBannerTitle.textContent = d.bannerTitle;
+    elBannerDesc.textContent = d.bannerDesc;
+    elBannerCta.textContent = d.bannerCta;
+    elShopLink.textContent = d.shopLink;
+    elSudokuLink.textContent = d.sudokuLink;
+    elFooter.innerHTML = d.footer;
+    elModalTitle.textContent = d.modalTitle;
+    elModalNext.textContent = d.modalNext;
+    elModalClose.textContent = d.modalClose;
+    elModalStoreTitle.textContent = d.modalStoreTitle;
+    elModalStoreBtn.textContent = d.modalStoreBtn;
+    elModalStoreNote.textContent = d.modalStoreNote;
+    elModalShopBtn.textContent = d.modalShopBtn;
+    document.querySelectorAll(".lang-btn").forEach(function (b) {
+      b.classList.toggle("active", b.dataset.lang === lang);
+      b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
+    });
+  }
+
+  /* ---------- shape tabs ---------- */
+  function renderShapeTabs() {
+    elShapeTabs.innerHTML = "";
+    PUZZLES.forEach(function (pz, i) {
+      var sh = SHAPES[pz.shape];
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "shape-btn";
+      btn.dataset.shape = pz.shape;
+      btn.dataset.i = i;
+      if (i === idx) btn.classList.add("active");
+      if (foundSet(pz.id).length >= pz.words.length) btn.classList.add("completed");
+      var icon = document.createElement("span");
+      icon.className = "sh-icon";
+      icon.setAttribute("aria-hidden", "true");
+      icon.textContent = sh.icon;
+      var name = document.createElement("span");
+      name.className = "sh-name";
+      name.textContent = lang === "ko" ? sh.nameKo : sh.nameEn;
+      var done = document.createElement("span");
+      done.className = "sh-done";
+      done.textContent = "✓";
+      btn.appendChild(icon);
+      btn.appendChild(name);
+      btn.appendChild(done);
+      btn.addEventListener("click", function () {
+        if (i === idx) return;
+        closeModal();
+        buildPuzzle(i);
+      });
+      elShapeTabs.appendChild(btn);
+    });
+  }
+
+  /* ---------- build puzzle ---------- */
+  function buildPuzzle(i) {
+    idx = i;
+    var pz = cur(), sh = curShape();
+    safeSet("sr_kids_shape_v1", pz.id);
+    elToast.textContent = "";
+    document.body.dataset.shape = pz.shape;
+    elStage.dataset.shape = pz.shape;
+    elShapeTheme.textContent = lang === "ko" ? pz.themeKo : pz.theme;
+    elShapeTitle.textContent = lang === "ko" ? pz.titleKo : pz.title;
+
+    elStage.style.aspectRatio = sh.vb[0] + " / " + sh.vb[1];
+    elShapeSvg.setAttribute("viewBox", "0 0 " + sh.vb[0] + " " + sh.vb[1]);
+    elShapeSvg.innerHTML =
+      '<path class="s-outer" d="' + sh.outer + '"></path>' +
+      '<path class="s-inner" d="' + sh.inner + '"></path>' +
+      (sh.decor ? '<g class="s-decor">' + sh.decor + "</g>" : "");
+
+    elTiles.innerHTML = "";
+    tiles = [];
+    tileAt = {};
+    var W = sh.vb[0], H = sh.vb[1];
+    for (var r = 0; r < pz.rows; r++) {
+      for (var c = 0; c < pz.cols; c++) {
+        if (pz.mask[r].charAt(c) !== "#") continue;
+        var X = sh.ax + (c - (sh.cols - 1) / 2) * sh.cell + sh.offX;
+        var Y = sh.offY - (sh.ay - (r + 0.5) * sh.cell);
+        var size = sh.cell * 0.96;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "k-tile";
+        b.dataset.r = r;
+        b.dataset.c = c;
+        b.style.left = ((X - size / 2) / W * 100).toFixed(3) + "%";
+        b.style.top = ((Y - size / 2) / H * 100).toFixed(3) + "%";
+        b.style.width = (size / W * 100).toFixed(3) + "%";
+        b.style.height = (size / H * 100).toFixed(3) + "%";
+        b.textContent = pz.grid[r][c];
+        b.setAttribute("aria-label", "row " + (r + 1) + " column " + (c + 1) + " " + pz.grid[r][c]);
+        elTiles.appendChild(b);
+        var tile = { r: r, c: c, el: b, ch: pz.grid[r][c] };
+        tiles.push(tile);
+        tileAt[r + "," + c] = tile;
+      }
+    }
+
+    pickedStart = null;
+    dragPath = [];
+    dragging = false;
+    clearTimeout(hintTimer);
+
+    renderFoundTiles();
+    renderWordList();
+    renderShapeTabs();
+    fitFont();
+  }
+
+  function foundCellsFor(pz) {
+    var set = {};
+    foundSet(pz.id).forEach(function (w) {
+      var p = pz.placements[w];
+      if (!p) return;
+      var dr = p.dir === "down" ? 1 : 0, dc = p.dir === "across" ? 1 : 0;
+      for (var k = 0; k < w.length; k++) set[(p.r + dr * k) + "," + (p.c + dc * k)] = 1;
+    });
+    return set;
+  }
+
+  function renderFoundTiles() {
+    var pz = cur();
+    var cells = foundCellsFor(pz);
+    tiles.forEach(function (tile) {
+      tile.el.classList.toggle("found", !!cells[tile.r + "," + tile.c]);
+      tile.el.classList.remove("picked", "drag", "hint-glow", "miss-shake");
+    });
+    updateProgress();
+  }
+
+  function renderWordList() {
+    var pz = cur(), d = t();
+    var found = foundSet(pz.id);
+    elWordList.innerHTML = "";
+    pz.words.forEach(function (w) {
+      var isFound = found.indexOf(w) >= 0;
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "word-chip" + (isFound ? " found" : "");
+      chip.dataset.word = w;
+      chip.setAttribute("aria-label", w + (lang === "ko" ? " " + (pz.wordsKo[w] || "") : ""));
+      var box = document.createElement("span");
+      box.className = "box";
+      box.setAttribute("aria-hidden", "true");
+      box.textContent = isFound ? "✓" : "";
+      var txt = document.createElement("span");
+      txt.className = "w-text";
+      txt.textContent = w;
+      chip.appendChild(box);
+      chip.appendChild(txt);
+      var ko = document.createElement("span");
+      ko.className = "w-ko";
+      ko.textContent = pz.wordsKo[w] || "";
+      chip.appendChild(ko);
+      chip.addEventListener("click", function () { hintWord(w); });
+      elWordList.appendChild(chip);
+    });
+    updateProgress();
+  }
+
+  function updateProgress() {
+    var pz = cur(), d = t();
+    var found = foundSet(pz.id);
+    var all = pz.words.length;
+    elProgress.textContent = d.progress(found.length, all);
+    tiles.forEach(function (tile) {
+      var key = "row " + (tile.r + 1) + " column " + (tile.c + 1) + " " + tile.ch;
+      if (tile.el.classList.contains("found")) key += ", found";
+      tile.el.setAttribute("aria-label", key);
+    });
+  }
+
+  function fitFont() {
+    var sh = curShape();
+    var w = elStage.clientWidth || 320;
+    var scale = w / sh.vb[0];
+    var fs = Math.max(10, sh.cell * scale * 0.56);
+    elStage.style.setProperty("--k-font", fs.toFixed(1) + "px");
+  }
+
+  /* ---------- selection ---------- */
+  function letterAt(pt) {
+    var pz = cur();
+    if (pt.r < 0 || pt.r >= pz.rows || pt.c < 0 || pt.c >= pz.cols) return "";
+    return pz.grid[pt.r][pt.c];
+  }
+
+  function straightLine(a, b) {
+    var path = [];
+    if (a.r === b.r && a.c === b.c) return [{ r: a.r, c: a.c }];
+    if (a.r === b.r) {
+      var step = a.c <= b.c ? 1 : -1;
+      for (var c = a.c; ; c += step) {
+        path.push({ r: a.r, c: c });
+        if (c === b.c) break;
+      }
+      return path;
+    }
+    if (a.c === b.c) {
+      var stepR = a.r <= b.r ? 1 : -1;
+      for (var r = a.r; ; r += stepR) {
+        path.push({ r: r, c: a.c });
+        if (r === b.r) break;
+      }
+      return path;
+    }
+    return null;
+  }
+
+  function paintDrag() {
+    tiles.forEach(function (tile) { tile.el.classList.remove("drag"); });
+    dragPath.forEach(function (pt) {
+      var tile = tileAt[pt.r + "," + pt.c];
+      if (tile) tile.el.classList.add("drag");
+    });
+  }
+  function paintPicked() {
+    tiles.forEach(function (tile) { tile.el.classList.remove("picked"); });
+    if (pickedStart) {
+      var tile = tileAt[pickedStart.r + "," + pickedStart.c];
+      if (tile) tile.el.classList.add("picked");
+    }
+  }
+
+  function attemptSelection(path) {
+    var pz = cur(), d = t();
+    var str = path.map(letterAt).join("");
+    var rev = str.split("").reverse().join("");
+    var found = foundSet(pz.id);
+    var match = null;
+    for (var i = 0; i < pz.words.length; i++) {
+      var w = pz.words[i];
+      if (found.indexOf(w) >= 0) continue;
+      if (w === str || w === rev) { match = w; break; }
+    }
+    if (match) { markFound(match); return; }
+    // already-found feedback vs gentle miss
+    var already = pz.words.some(function (w) { return found.indexOf(w) >= 0 && (w === str || w === rev); });
+    showToast(already ? d.toastAllDone : d.toastMiss);
+    playChime("miss");
+    clearTimeout(missTimer);
+    path.forEach(function (pt) {
+      var tile = tileAt[pt.r + "," + pt.c];
+      if (!tile) return;
+      tile.el.classList.remove("miss-shake");
+      void tile.el.offsetWidth;
+      tile.el.classList.add("miss-shake");
+    });
+    missTimer = setTimeout(function () {
+      tiles.forEach(function (tile) { tile.el.classList.remove("miss-shake"); });
+    }, 500);
+  }
+
+  function markFound(word) {
+    var pz = cur(), d = t();
+    var found = foundSet(pz.id);
+    if (found.indexOf(word) < 0) found.push(word);
+    saveFound();
+    renderFoundTiles();
+    renderWordList();
+    renderShapeTabs();
+    playChime("found");
+    showToast(d.toastFound(word));
+    if (found.length >= pz.words.length) {
+      playChime("win");
+      setTimeout(openModal, 420);
+    }
+  }
+
+  function hintWord(word) {
+    var pz = cur(), d = t();
+    var found = foundSet(pz.id);
+    if (found.indexOf(word) >= 0) { showToast(d.toastAllDone); return; }
+    var p = pz.placements[word];
+    if (!p) return;
+    clearTimeout(hintTimer);
+    tiles.forEach(function (tile) { tile.el.classList.remove("hint-glow"); });
+    elWordList.querySelectorAll(".hint-chip-pulse").forEach(function (el) { el.classList.remove("hint-chip-pulse"); });
+    var tile = tileAt[p.r + "," + p.c];
+    var chip = elWordList.querySelector('.word-chip[data-word="' + word + '"]');
+    if (tile) tile.el.classList.add("hint-glow");
+    if (chip) chip.classList.add("hint-chip-pulse");
+    showToast(d.toastHint(word));
+    hintTimer = setTimeout(function () {
+      tiles.forEach(function (tl) { tl.el.classList.remove("hint-glow"); });
+      if (chip) chip.classList.remove("hint-chip-pulse");
+    }, 3000);
+  }
+
+  function hintNext() {
+    var pz = cur(), d = t();
+    var found = foundSet(pz.id);
+    var next = null;
+    for (var i = 0; i < pz.words.length; i++) {
+      if (found.indexOf(pz.words[i]) < 0) { next = pz.words[i]; break; }
+    }
+    if (!next) { showToast(d.toastAllDone); return; }
+    hintWord(next);
+  }
+
+  function resetPuzzle() {
+    var pz = cur();
+    foundMap[pz.id] = [];
+    saveFound();
+    closeModal();
+    renderFoundTiles();
+    renderWordList();
+    renderShapeTabs();
+    pickedStart = null;
+    paintPicked();
+    showToast(t().toastReset);
+  }
+
+  /* ---------- pointer handling ---------- */
+  function tileFromEvent(e) {
+    var el = document.elementFromPoint(e.clientX, e.clientY);
+    if (!el || !el.closest) return null;
+    var btn = el.closest(".k-tile");
+    if (!btn || !elTiles.contains(btn)) return null;
+    return { r: parseInt(btn.dataset.r, 10), c: parseInt(btn.dataset.c, 10), el: btn };
+  }
+
+  elTiles.addEventListener("pointerdown", function (e) {
+    var hit = tileFromEvent(e);
+    if (!hit) return;
+    e.preventDefault();
+    dragging = true;
+    dragPointerId = e.pointerId;
+    dragPath = [{ r: hit.r, c: hit.c }];
+    try { elTiles.setPointerCapture(e.pointerId); } catch (err) {}
+    paintDrag();
+  });
+
+  elTiles.addEventListener("pointermove", function (e) {
+    if (!dragging || e.pointerId !== dragPointerId) return;
+    var hit = tileFromEvent(e);
+    if (!hit) return;
+    var end = { r: hit.r, c: hit.c };
+    var start = dragPath[0];
+    var line = straightLine({ r: start.r, c: start.c }, end);
+    if (line) {
+      dragPath = line;
+      paintDrag();
+    }
+  });
+
+  function finishDrag(e) {
+    if (!dragging || (dragPointerId !== null && e.pointerId !== dragPointerId)) return;
+    var path = dragPath.slice();
+    dragging = false;
+    dragPointerId = null;
+    dragPath = [];
+    paintDrag();
+    var d = t();
+
+    if (path.length >= 2) {
+      pickedStart = null;
+      paintPicked();
+      attemptSelection(path);
+      return;
+    }
+    var pt = path[0];
+    if (!pt) return;
+
+    if (!pickedStart) {
+      pickedStart = { r: pt.r, c: pt.c };
+      paintPicked();
+      playChime("pick");
+      showToast(d.toastStart(letterAt(pt)));
+    } else if (pickedStart.r === pt.r && pickedStart.c === pt.c) {
+      pickedStart = null;
+      paintPicked();
+    } else {
+      var line = straightLine(pickedStart, pt);
+      pickedStart = null;
+      paintPicked();
+      if (!line) showToast(d.toastLineErr);
+      else attemptSelection(line);
+    }
+  }
+  elTiles.addEventListener("pointerup", finishDrag);
+  elTiles.addEventListener("pointercancel", finishDrag);
+
+  /* ---------- modal + confetti ---------- */
+  function launchConfetti() {
+    elConfetti.innerHTML = "";
+    var colors = ["#F0713C", "#F6C445", "#E8618A", "#5FB88A", "#6FA8E8", "#C48BE0"];
+    for (var i = 0; i < 44; i++) {
+      var s = document.createElement("i");
+      s.style.left = (Math.random() * 100).toFixed(1) + "vw";
+      s.style.background = colors[i % colors.length];
+      s.style.width = (6 + Math.random() * 8).toFixed(0) + "px";
+      s.style.height = (8 + Math.random() * 10).toFixed(0) + "px";
+      s.style.setProperty("--dx", ((Math.random() * 2 - 1) * 20).toFixed(1) + "vw");
+      s.style.setProperty("--rot", ((Math.random() * 2 - 1) * 720).toFixed(0) + "deg");
+      s.style.animationDuration = (2.4 + Math.random() * 1.8).toFixed(2) + "s";
+      s.style.animationDelay = (Math.random() * 0.7).toFixed(2) + "s";
+      elConfetti.appendChild(s);
+    }
+  }
+
+  function openModal() {
+    var pz = cur();
+    elModalDesc.textContent = t().modalDesc(lang === "ko" ? pz.titleKo : pz.title, pz.words.length);
+    elModal.hidden = false;
+    launchConfetti();
+    try { elModalNext.focus(); } catch (e) {}
+  }
+  function closeModal() {
+    elModal.hidden = true;
+    elConfetti.innerHTML = "";
+  }
+
+  /* ---------- print ---------- */
+  function printShapeSvg(pz) {
+    var sh = SHAPES[pz.shape];
+    var s = '<svg class="p-shape" viewBox="0 0 ' + sh.vb[0] + " " + sh.vb[1] + '" xmlns="http://www.w3.org/2000/svg">';
+    s += '<path class="p-outer" d="' + sh.outer + '"></path>';
+    s += '<path class="p-inner" d="' + sh.inner + '"></path>';
+    if (sh.decor) s += '<g class="p-decor">' + sh.decor + "</g>";
+    for (var r = 0; r < pz.rows; r++) {
+      for (var c = 0; c < pz.cols; c++) {
+        if (pz.mask[r].charAt(c) !== "#") continue;
+        var X = sh.ax + (c - (sh.cols - 1) / 2) * sh.cell + sh.offX;
+        var Y = sh.offY - (sh.ay - (r + 0.5) * sh.cell);
+        var half = sh.cell * 0.47;
+        s += '<rect class="p-tile" x="' + (X - half).toFixed(1) + '" y="' + (Y - half).toFixed(1) + '" width="' + (half * 2).toFixed(1) + '" height="' + (half * 2).toFixed(1) + '" rx="' + (sh.cell * 0.22).toFixed(1) + '"></rect>';
+        s += '<text class="p-letter" x="' + X.toFixed(1) + '" y="' + (Y + sh.cell * 0.19).toFixed(1) + '" font-size="' + (sh.cell * 0.56).toFixed(1) + '">' + pz.grid[r][c] + "</text>";
+      }
+    }
+    s += "</svg>";
+    return s;
+  }
+
+  function buildPrintSheet() {
+    var d = t(), pz = cur();
+    var title = lang === "ko" ? pz.titleKo : pz.title;
+    var theme = (lang === "ko" ? pz.themeKo : pz.theme).toUpperCase();
+    var html = "";
+    html += '<section class="p-k-sheet">';
+    html += '<div class="p-brand">' + d.printBrand + "</div>";
+    html += '<p class="p-theme">' + theme + " · " + d.printAnswerHint + "</p>";
+    html += '<h1 class="p-title">' + title + "</h1>";
+    html += '<p class="p-sub">' + d.printSub + "</p>";
+    html += printShapeSvg(pz);
+    html += '<p class="p-words-title">' + d.printWordsTitle + "</p>";
+    html += '<ul class="p-words">';
+    pz.words.forEach(function (w) {
+      html += '<li><span class="p-box"></span> ' + w + "</li>";
+    });
+    html += "</ul>";
+    html += '<p class="p-foot">' + d.printFoot + "</p>";
+    html += "</section>";
+    elPrintSheet.innerHTML = html;
+  }
+
+  function doPrint() {
+    buildPrintSheet();
+    window.print();
+  }
+
+  /* ---------- events ---------- */
+  document.querySelectorAll(".lang-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (btn.dataset.lang === lang) return;
+      lang = btn.dataset.lang;
+      safeSet("sr_kids_lang", lang);
+      applyStaticCopy();
+      buildPuzzle(idx);
+      if (!elModal.hidden) {
+        var pz = cur();
+        elModalDesc.textContent = t().modalDesc(lang === "ko" ? pz.titleKo : pz.title, pz.words.length);
+      }
+    });
+  });
+
+  elHintBtn.addEventListener("click", hintNext);
+  elResetBtn.addEventListener("click", resetPuzzle);
+  elNextBtn.addEventListener("click", function () { closeModal(); buildPuzzle((idx + 1) % PUZZLES.length); });
+  elPrintBtn.addEventListener("click", doPrint);
+  elModalNext.addEventListener("click", function () { closeModal(); buildPuzzle((idx + 1) % PUZZLES.length); });
+  elModalClose.addEventListener("click", closeModal);
+  elModal.addEventListener("click", function (e) { if (e.target === elModal) closeModal(); });
+
+  document.addEventListener("keydown", function (e) {
+    if (!elModal.hidden && e.key === "Escape") { closeModal(); return; }
+    if (e.key === "Escape") { pickedStart = null; paintPicked(); }
+  });
+
+  window.addEventListener("resize", function () { fitFont(); });
+  window.addEventListener("beforeprint", buildPrintSheet);
+  if (typeof ResizeObserver !== "undefined") {
+    try { new ResizeObserver(function () { fitFont(); }).observe(elStage); } catch (e) {}
+  }
+
+  /* ---------- boot ---------- */
+  loadFound();
+  applyStaticCopy();
+  buildPuzzle(idx);
+})();
+</script>
+</body>
+</html>

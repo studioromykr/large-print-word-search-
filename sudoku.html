@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free Large Print Sudoku for Seniors — 6×6 &amp; 9×9, Printable | StudioRomyKR</title>
+<meta name="description" content="Play free large print sudoku online: 6×6 easy warm-up plus 9×9 easy, medium, and gentle hard puzzles with big numbers, notes, hints, undo, daily puzzles, and a clean printable sheet with answer key.">
+<meta property="og:title" content="Free Large Print Sudoku for Seniors | StudioRomyKR">
+<meta property="og:description" content="Big-number sudoku you can play on your phone, tablet, or computer — free, ad-free, and easy on the eyes. Daily puzzles plus endless practice grids.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23496557'/%3E%3Crect x='10' y='10' width='44' height='44' rx='10' fill='%23FCF9F2'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='sans-serif' font-size='30' font-weight='800' fill='%23E28743'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+/*
+  Same celadon-sage tearoom tray as the word search page (#496557 ground,
+  dark mode #1B2620) with warm ivory ceramic tiles and marigold accents.
+*/
+:root {
+  --ground: #496557;
+  --ground-deep: #3A5246;
+  --tray-edge: #658574;
+  --board-bg: #F3ECE0;
+  --tile-bg: #FCF9F2;
+  --tile-border: #D9CEBA;
+  --tile-ink: #1A251F;
+  --ink-on-ground: #F8F6EE;
+  --ink-muted: #DDE7DF;
+  --chip-bg: #F9F5EB;
+  --chip-ink: #1E2B24;
+  --chip-border: #D8CCB6;
+  --accent: #E28743;
+  --accent-ink: #FFFFFF;
+  --shadow: 0 10px 26px rgba(18, 30, 24, 0.28);
+  --tile-shadow: 0 2px 0 rgba(120, 102, 76, 0.24);
+  --user-ink: #1D5FA6;
+  --hint-ink: #1E7A4D;
+  --wrong-ink: #B3261E;
+  --wrong-bg: #FDECEA;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #1B2620;
+    --ground-deep: #131C17;
+    --tray-edge: #2F4238;
+    --board-bg: #24322B;
+    --tile-bg: #F3EDE2;
+    --tile-border: #BFB39D;
+    --tile-ink: #1A251F;
+    --ink-on-ground: #F4F1E8;
+    --ink-muted: #BAC9BF;
+    --chip-bg: #2C3D34;
+    --chip-ink: #F4F1E8;
+    --chip-border: #435A4D;
+    --accent: #EB934E;
+    --accent-ink: #1A211D;
+    --shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+    --tile-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0; padding: 0; min-height: 100%;
+  background: var(--ground);
+  color: var(--ink-on-ground);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+body {
+  background:
+    radial-gradient(circle at 18% 0%, rgba(255, 252, 240, 0.10), transparent 46%),
+    radial-gradient(circle at 86% 100%, rgba(16, 28, 22, 0.24), transparent 48%),
+    var(--ground);
+  padding: max(10px, env(safe-area-inset-top)) 12px calc(28px + env(safe-area-inset-bottom));
+}
+
+.wrap {
+  width: 100%; max-width: 960px; margin: 0 auto;
+  display: flex; flex-direction: column; gap: 8px;
+}
+
+/* ---------- header ---------- */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap; }
+.title {
+  margin: 0; font-size: clamp(18px, 4.6vw, 27px); font-weight: 800;
+  letter-spacing: -0.02em; line-height: 1.1; color: var(--ink-on-ground);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.top-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.lang-toggle {
+  display: inline-flex; background: var(--ground-deep); border: 1px solid var(--tray-edge);
+  border-radius: 999px; padding: 2px;
+}
+.lang-btn {
+  appearance: none; border: 0; background: transparent; color: var(--ink-muted);
+  font-family: inherit; font-size: 12.5px; font-weight: 700; min-height: 32px; padding: 0 9px;
+  border-radius: 999px; cursor: pointer;
+}
+.lang-btn.active { background: var(--tile-bg); color: var(--tile-ink); }
+.status-pill {
+  display: inline-flex; align-items: center; background: var(--ground-deep);
+  border: 1px solid var(--tray-edge); color: var(--ink-on-ground);
+  border-radius: 999px; padding: 6px 10px; font-size: 12.5px; font-weight: 700;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+
+/* ---------- shared site tabs ---------- */
+.site-tabs {
+  display: flex; gap: 4px; background: var(--ground-deep);
+  border: 1px solid var(--tray-edge); border-radius: 14px; padding: 4px;
+}
+.site-tab {
+  flex: 1 1 0; min-height: 40px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 10px; text-decoration: none; font-size: 13.5px; font-weight: 800;
+  color: var(--ink-muted); padding: 4px 6px; text-align: center; white-space: nowrap;
+  transition: background 140ms ease, color 140ms ease;
+}
+.site-tab:hover { color: var(--ink-on-ground); }
+.site-tab.active { background: var(--tile-bg); color: var(--tile-ink); box-shadow: 0 3px 10px rgba(18, 30, 24, 0.22); }
+.t-ko { display: none; }
+html[lang="ko"] .t-en { display: none; }
+html[lang="ko"] .t-ko { display: inline; }
+
+/* ---------- level tabs ---------- */
+.levels {
+  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.levels::-webkit-scrollbar { display: none; }
+.level-btn {
+  appearance: none; flex: 1 0 auto; border: 1.5px solid var(--tray-edge);
+  background: rgba(255, 255, 255, 0.08); color: var(--ink-on-ground);
+  border-radius: 12px; min-height: 50px; padding: 5px 12px; font-family: inherit; cursor: pointer;
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1px; white-space: nowrap; line-height: 1.15;
+  transition: transform 110ms ease, background 140ms ease, border-color 140ms ease;
+}
+.level-btn:active { transform: scale(0.97); }
+.level-btn .lv-main { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+.level-btn .lv-sub { font-size: 12px; font-weight: 700; opacity: 0.9; }
+.level-btn.active {
+  background: var(--tile-bg); color: var(--tile-ink); border-color: var(--tile-bg);
+  box-shadow: 0 4px 12px rgba(18, 30, 24, 0.22);
+}
+.level-btn .done-mark { display: none; font-size: 11px; color: #2D7A56; margin-left: 3px; }
+.level-btn.completed .done-mark { display: inline; }
+
+/* ---------- main layout ---------- */
+.main-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-items: start; }
+.board-tray { order: 1; }
+.side-panel { order: 2; }
+@media (min-width: 780px) {
+  .main-layout { grid-template-columns: minmax(0, 1.12fr) minmax(280px, 0.88fr); gap: 16px 20px; }
+  .board-tray { grid-column: 1; order: 0; }
+  .side-panel { grid-column: 2; order: 0; }
+}
+
+.board-tray {
+  background: var(--board-bg); border: 2px solid var(--tray-edge); border-radius: 20px;
+  padding: 9px 10px 11px; box-shadow: var(--shadow); min-width: 0;
+}
+
+.board-hint-line {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 2px 2px 8px; color: #9A3E08; font-size: 14.5px; font-weight: 800;
+  letter-spacing: -0.02em; line-height: 1.25;
+}
+@media (prefers-color-scheme: dark) { .board-hint-line { color: #FFE18A; } }
+.daily-badge {
+  flex-shrink: 0; background: #F8CE6E; color: #1F241D; border: 2px solid #D99B1E;
+  border-radius: 10px; padding: 3px 8px; font-size: 12.5px; font-weight: 800;
+  box-shadow: 0 2px 0 rgba(120, 76, 8, 0.28); white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- sudoku board ---------- */
+.sd-board {
+  display: grid;
+  width: 100%; max-width: 540px; margin: 0 auto;
+  aspect-ratio: 1 / 1;
+  grid-template-columns: repeat(var(--sd-n, 9), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--sd-n, 9), minmax(0, 1fr));
+  gap: 3px;
+  --sd-font: 26px;
+  --note-font: 9px;
+  user-select: none; -webkit-user-select: none;
+}
+.sd-cell {
+  appearance: none; position: relative; min-width: 0; min-height: 0; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--tile-border); border-radius: 8px;
+  background: var(--tile-bg); color: var(--tile-ink);
+  box-shadow: var(--tile-shadow);
+  font-family: inherit; font-size: var(--sd-font); font-weight: 800; line-height: 1;
+  cursor: pointer; touch-action: manipulation;
+  transition: background 110ms ease, border-color 110ms ease, color 110ms ease;
+}
+.sd-cell.box-r { margin-right: 5px; }
+.sd-cell.box-b { margin-bottom: 5px; }
+.sd-cell .val { pointer-events: none; }
+.sd-cell.user .val { color: var(--user-ink); font-weight: 800; }
+.sd-cell.hinted .val { color: var(--hint-ink); }
+.sd-cell.peer { background: #F6EEDD; }
+.sd-cell.same { background: #FCE0B4; }
+.sd-cell.wrong { color: var(--wrong-ink); }
+.sd-cell.wrong .val { color: var(--wrong-ink); }
+.sd-cell.wrong:not(.selected) { background: var(--wrong-bg); border-color: #E28B84; }
+.sd-cell.selected {
+  background: #FFF2E4; border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(226, 135, 67, 0.38); z-index: 2;
+}
+.sd-cell.selected .val { color: var(--tile-ink); }
+.sd-cell.selected.user .val { color: var(--user-ink); }
+.sd-cell.selected.wrong .val { color: var(--wrong-ink); }
+.sd-cell.selected.hinted .val { color: var(--hint-ink); }
+.sd-cell.check-wrong { animation: sdShake 0.42s ease 2; border-color: #C62828 !important; }
+@keyframes sdShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+.sd-cell.hint-flash { animation: sdBounce 0.55s ease 2; }
+@keyframes sdBounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+.sd-cell .notes {
+  position: absolute; inset: 2px;
+  display: none; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr;
+  align-items: center; justify-items: center;
+  font-size: var(--note-font); font-weight: 800; line-height: 1;
+  color: #54655B; pointer-events: none;
+}
+.sd-cell.has-notes .notes { display: grid; }
+.sd-cell.has-notes .val { visibility: hidden; }
+
+/* ---------- number pad ---------- */
+.pad {
+  display: grid; gap: 6px; margin-top: 10px;
+  grid-template-columns: repeat(var(--pad-cols, 5), minmax(0, 1fr));
+}
+@media (min-width: 780px) {
+  .pad.cols9 { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+  .pad.cols6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+.pad-btn {
+  appearance: none; position: relative; min-height: 50px; padding: 4px 0;
+  border: 1.5px solid var(--tile-border); border-radius: 12px;
+  background: var(--tile-bg); color: var(--tile-ink);
+  box-shadow: var(--tile-shadow);
+  font-family: inherit; font-size: 24px; font-weight: 800; line-height: 1;
+  cursor: pointer; transition: transform 90ms ease, background 120ms ease;
+}
+.pad-btn:active { transform: scale(0.95); }
+.pad-btn .pad-left {
+  position: absolute; top: 4px; right: 6px;
+  font-size: 10.5px; font-weight: 800; color: #7B8A80; line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.pad-btn.done { opacity: 0.45; }
+.pad-btn.done .pad-left { color: #2D7A56; }
+
+/* ---------- tools & buttons ---------- */
+.tools {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px; margin-top: 8px;
+}
+.tools .ctrl-btn { grid-column: span 2; padding: 6px 3px; font-size: 13px; }
+.tools .ctrl-btn.wide-half { grid-column: span 3; }
+.ctrl-btn {
+  appearance: none; min-height: 46px; border-radius: 12px;
+  border: 1.5px solid var(--tile-border); background: var(--tile-bg); color: var(--tile-ink);
+  font-family: inherit; font-size: 13.5px; font-weight: 700; padding: 6px 8px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  transition: transform 90ms ease, background 140ms ease; white-space: nowrap;
+  min-width: 0;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.ctrl-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.ctrl-btn.etsy { background: #FFF6E6; border-color: #FFF6E6; color: #1A251F; }
+.ctrl-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.ctrl-btn.wide { width: 100%; }
+
+/* ---------- side cards ---------- */
+.side-panel { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card {
+  background: var(--chip-bg); color: var(--chip-ink); border: 1.5px solid var(--chip-border);
+  border-radius: 16px; padding: 12px 14px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: 9px;
+}
+.card-title { margin: 0; font-size: 16px; font-weight: 800; line-height: 1.25; color: #9A3E08; }
+@media (prefers-color-scheme: dark) { .card-title { color: #FFE18A; } }
+.card-note { margin: 0; font-size: 13px; opacity: 0.85; line-height: 1.4; }
+.size-row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; }
+.size-row .ctrl-btn { min-height: 44px; padding: 4px 14px; font-size: 16px; font-weight: 800; }
+.size-sample { text-align: center; font-size: 22px; font-weight: 800; letter-spacing: 0.04em; }
+.setting-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.setting-label { font-size: 14px; font-weight: 700; }
+.switch-btn {
+  appearance: none; width: 56px; height: 32px; border-radius: 999px; padding: 0;
+  border: 2px solid #B5A891; background: #C9BFAE; position: relative; cursor: pointer; flex-shrink: 0;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+.switch-btn .switch-knob {
+  position: absolute; top: 2px; left: 2px; width: 24px; height: 24px; border-radius: 50%;
+  background: #FFFFFF; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform 150ms ease;
+}
+.switch-btn[aria-checked="true"] { background: #2D7A56; border-color: #236145; }
+.switch-btn[aria-checked="true"] .switch-knob { transform: translateX(24px); }
+.check-row { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; cursor: pointer; min-height: 34px; }
+.check-row input { width: 22px; height: 22px; accent-color: #2D7A56; margin: 0; }
+.two-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+.store-card {
+  background: var(--ground-deep); border: 1.5px solid var(--tray-edge); border-radius: 18px;
+  padding: 14px; color: var(--ink-on-ground); font-size: 13.5px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.store-card h2 { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--ink-on-ground); }
+.store-card p { margin: 0; color: var(--ink-muted); line-height: 1.5; }
+.store-links { display: flex; gap: 8px; flex-wrap: wrap; }
+.link-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  padding: 8px 12px; border-radius: 12px; text-decoration: none; font-family: inherit;
+  font-size: 13px; font-weight: 700; background: rgba(255, 255, 255, 0.14);
+  color: var(--ink-on-ground); border: 1px solid rgba(255, 255, 255, 0.28); cursor: pointer;
+  text-align: center;
+}
+.link-btn.etsy { background: #FCF9F2; color: #1A251F; border-color: #FCF9F2; }
+.store-links .link-btn { flex: 1 1 140px; }
+
+.toast {
+  min-height: 22px; font-size: 14px; font-weight: 700; color: var(--ink-on-ground);
+  text-align: center; padding: 2px 10px;
+}
+
+.footer { text-align: center; font-size: 12px; color: var(--ink-muted); padding: 8px 0 2px; opacity: 0.85; }
+.footer a { color: #FFE18A; text-decoration: none; font-weight: 700; }
+
+/* ---------- completion modal ---------- */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 60; background: rgba(10, 18, 14, 0.62);
+  display: flex; align-items: center; justify-content: center; padding: 18px;
+}
+.modal-backdrop[hidden] { display: none; }
+.modal-card {
+  width: 100%; max-width: 430px; max-height: 92vh; overflow: auto;
+  background: #FFF6E6; color: #1F2B24; border: 2px solid var(--accent); border-radius: 22px;
+  padding: 20px 18px 18px; text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+  animation: popIn 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.modal-emoji { font-size: 40px; line-height: 1; margin-bottom: 6px; }
+.modal-title { margin: 0 0 4px; font-size: 21px; font-weight: 800; }
+.modal-desc { margin: 0 0 14px; font-size: 14px; color: #46544B; }
+.modal-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.modal-store {
+  margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(154, 62, 8, 0.32);
+  display: flex; flex-direction: column; gap: 8px; align-items: stretch;
+}
+.modal-store-title { margin: 0; font-size: 13px; font-weight: 700; color: #5C4A3A; }
+.celebrate-store-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 100%;
+  min-height: 46px; border-radius: 12px; background: #2D6A4F; color: #FFFFFF;
+  text-decoration: none; font-family: inherit; font-size: 14px; font-weight: 800; padding: 8px 14px;
+  text-align: center;
+}
+.modal-shop-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  border-radius: 12px; border: 1.5px solid #C9B08B; background: #FFFDF8; color: #1F2B24;
+  text-decoration: none; font-size: 13.5px; font-weight: 700; padding: 8px 12px;
+}
+.modal-ws-link { font-size: 13px; font-weight: 700; color: #2D6A4F; text-decoration: none; padding: 4px; }
+
+/* ---------- printable sheet (screen hidden) ---------- */
+#printSheet { display: none; }
+
+@media print {
+  @page { size: A4 portrait; margin: 14mm; }
+  html, body { background: #FFFFFF !important; color: #000000 !important; }
+  body { padding: 0 !important; }
+  .wrap { display: none !important; }
+  #printSheet { display: block !important; }
+  .p-sheet { page-break-inside: avoid; }
+  .p-sheet + .p-sheet { page-break-before: always; }
+  .p-brand { font-size: 12pt; font-weight: 800; letter-spacing: 0.02em; color: #333333; text-align: center; margin-bottom: 4mm; }
+  .p-title { font-size: 22pt; font-weight: 800; text-align: center; margin: 0 0 2mm; color: #000000; }
+  .p-sub { font-size: 11.5pt; text-align: center; margin: 0 0 6mm; color: #333333; }
+  .p-grid {
+    display: grid; grid-template-columns: repeat(var(--p-n), minmax(0, 1fr));
+    width: 150mm; max-width: 100%; aspect-ratio: 1 / 1; margin: 0 auto;
+    border: 2.4pt solid #000000; background: #FFFFFF;
+  }
+  .p-cell {
+    display: flex; align-items: center; justify-content: center;
+    border-right: 1pt solid #8A8A8A; border-bottom: 1pt solid #8A8A8A;
+    font-weight: 800; color: #000000; line-height: 1; font-variant-numeric: tabular-nums;
+  }
+  .p-cell.box-r { border-right: 2.4pt solid #000000; }
+  .p-cell.edge-r { border-right: 0; }
+  .p-cell.box-b { border-bottom: 2.4pt solid #000000; }
+  .p-cell.edge-b { border-bottom: 0; }
+  .p-foot { font-size: 9.5pt; text-align: center; color: #555555; margin-top: 5mm; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <h1 class="title" id="appTitle">Large Print Sudoku</h1>
+    <div class="top-right">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ko">한글</button>
+      </div>
+      <div class="status-pill" id="progressPill" aria-live="polite">0 / 81</div>
+    </div>
+  </header>
+
+  <nav class="site-tabs" aria-label="Free puzzles">
+    <a class="site-tab" href="./"><span class="t-en">Word Search</span><span class="t-ko">단어찾기</span></a>
+    <a class="site-tab active" href="sudoku.html" aria-current="page"><span class="t-en">Sudoku</span><span class="t-ko">스도쿠</span></a>
+    <a class="site-tab" href="kids.html"><span class="t-en">Kids Shapes</span><span class="t-ko">어린이 모양</span></a>
+  </nav>
+
+  <nav class="levels" id="levelsNav" aria-label="Difficulty"></nav>
+
+  <main class="main-layout">
+    <section class="board-tray" aria-label="Sudoku board">
+      <div class="board-hint-line">
+        <span id="hintText">Tap a cell, then tap a number</span>
+        <span class="daily-badge" id="dailyBadge">☀ Daily</span>
+      </div>
+      <div class="sd-board" id="board" role="group" aria-label="Sudoku grid"></div>
+      <div class="pad" id="pad" role="group" aria-label="Number pad"></div>
+      <div class="tools">
+        <button type="button" class="ctrl-btn" id="notesBtn" aria-pressed="false">✏️ Notes: Off</button>
+        <button type="button" class="ctrl-btn" id="undoBtn">↶ Undo</button>
+        <button type="button" class="ctrl-btn" id="eraseBtn">⌫ Erase</button>
+        <button type="button" class="ctrl-btn primary wide-half" id="hintBtn">💡 Hint</button>
+        <button type="button" class="ctrl-btn wide-half" id="checkBtn">✓ Check</button>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <section class="card" aria-label="Settings">
+        <h2 class="card-title" id="textSizeTitle">Text Size</h2>
+        <div class="size-row">
+          <button type="button" class="ctrl-btn" id="fontMinusBtn" aria-label="Smaller numbers">A−</button>
+          <span class="size-sample" id="sizeSample" aria-hidden="true">1 2 3</span>
+          <button type="button" class="ctrl-btn" id="fontPlusBtn" aria-label="Bigger numbers">A+</button>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label" id="mistakesLabel">Show mistakes</span>
+          <button type="button" class="switch-btn" id="mistakesBtn" role="switch" aria-checked="true" aria-labelledby="mistakesLabel"><span class="switch-knob"></span></button>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Print">
+        <h2 class="card-title" id="printTitleLabel">Print This Puzzle</h2>
+        <label class="check-row"><input type="checkbox" id="printKeyChk"> <span id="printKeyLabel">Include answer key</span></label>
+        <button type="button" class="ctrl-btn wide" id="printBtn">🖨 Print / Preview</button>
+        <p class="card-note" id="printNote">Clean black &amp; white sheet with today's grid. Your print dialog shows the preview.</p>
+      </section>
+
+      <section class="card" aria-label="Daily and new puzzles">
+        <h2 class="card-title" id="dailyTitle">Daily &amp; Fresh Puzzles</h2>
+        <p class="card-note" id="dailyNote">The Daily puzzle is the same for everyone today.</p>
+        <div class="two-btns">
+          <button type="button" class="ctrl-btn" id="dailyBtn">☀ Today's Daily</button>
+          <button type="button" class="ctrl-btn" id="newBtn">✨ New Puzzle</button>
+        </div>
+      </section>
+
+      <section class="store-card" aria-label="More puzzles from StudioRomyKR">
+        <h2 id="storeTitle">More Large Print Puzzles from StudioRomyKR</h2>
+        <p id="storeDesc">Enjoying the big numbers? Try 100 large print word searches for grown-ups, or 40 shaped word search puzzles for little ones — instant PDF downloads.</p>
+        <div class="store-links">
+          <a class="link-btn etsy" id="storeWsBtn" href="https://www.etsy.com/listing/4648122803" target="_blank" rel="noopener noreferrer">100 Large Print Word Search ($6.90)</a>
+          <a class="link-btn etsy" id="storeKidsBtn" href="https://www.etsy.com/listing/4652415611/shaped-word-search-ages-4-6-40-lowercase" target="_blank" rel="noopener noreferrer">Kids 40 Shaped Puzzles ($3.90)</a>
+          <a class="link-btn" id="kidsLink" href="kids.html">Try free Kids Shapes →</a>
+          <a class="link-btn" id="visitShop" href="https://www.etsy.com/shop/StudioRomyKR" target="_blank" rel="noopener noreferrer">Visit Shop</a>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+</div>
+
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal-card">
+    <div class="modal-emoji" aria-hidden="true">🎉</div>
+    <h2 class="modal-title" id="modalTitle">Puzzle solved! Wonderful job 🎉</h2>
+    <p class="modal-desc" id="modalDesc"></p>
+    <div class="modal-actions">
+      <button type="button" class="ctrl-btn primary" id="modalNextBtn">Next Puzzle</button>
+      <button type="button" class="ctrl-btn" id="modalCloseBtn">Close</button>
+    </div>
+    <div class="modal-store">
+      <p class="modal-store-title" id="modalStoreTitle">Love these puzzles? The printable edition is ready:</p>
+      <a class="celebrate-store-btn" id="modalStoreBtn" href="https://www.etsy.com/listing/4648122803" target="_blank" rel="noopener noreferrer">100 Large Print Word Search — $6.90 · Etsy</a>
+      <a class="modal-shop-btn" id="modalShopBtn" href="https://www.etsy.com/shop/StudioRomyKR" target="_blank" rel="noopener noreferrer">Visit StudioRomyKR Shop</a>
+      <a class="modal-ws-link" id="modalWsLink" href="./">Play free Word Search →</a>
+    </div>
+  </div>
+</div>
+
+<div id="printSheet" aria-hidden="true"></div>
+
+<script id="sd-engine">
+(function (global) {
+  "use strict";
+
+  /* ------------------------------------------------------------------ *
+   *  StudioRomyKR — Sudoku engine (deterministic, seeded, no network)   *
+   *  Sizes: 6x6 (boxes 2 rows x 3 cols) and 9x9 (3x3 boxes).            *
+   * ------------------------------------------------------------------ */
+
+  var LEVELS = {
+    "6e": { key: "6e", N: 6, bh: 2, bw: 3, target: 18, singles: true, maxGivens: 20 },
+    "9e": { key: "9e", N: 9, bh: 3, bw: 3, target: 44, singles: true, maxGivens: 48 },
+    "9m": { key: "9m", N: 9, bh: 3, bw: 3, target: 33, singles: false, maxGivens: 35 },
+    "9g": { key: "9g", N: 9, bh: 3, bw: 3, target: 26, singles: true, maxGivens: 29 }
+  };
+
+  function hashSeed(str) {
+    var h = 2166136261 >>> 0;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    h ^= h >>> 16; h = Math.imul(h, 2246822507);
+    h ^= h >>> 13; h = Math.imul(h, 3266489909);
+    h ^= h >>> 16;
+    return h >>> 0;
+  }
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function shuffle(arr, rng) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(rng() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function popcount(x) {
+    var c = 0;
+    while (x) { x &= x - 1; c++; }
+    return c;
+  }
+
+  function boxOf(N, bh, bw, r, c) {
+    return Math.floor(r / bh) * (N / bw) + Math.floor(c / bw);
+  }
+
+  function toMatrix(arr, N) {
+    var m = [];
+    for (var r = 0; r < N; r++) {
+      var row = [];
+      for (var c = 0; c < N; c++) row.push(arr[r * N + c]);
+      m.push(row);
+    }
+    return m;
+  }
+
+  function fromMatrix(m) {
+    var N = m.length, out = new Int8Array(N * N);
+    for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) out[r * N + c] = m[r][c] | 0;
+    return out;
+  }
+
+  function bitValue(bit) {
+    var v = 0;
+    while (bit > 1) { bit >>= 1; v++; }
+    return v + 1;
+  }
+
+  /* ---------- count solutions (stops at `limit`) ---------- */
+  function countSolutions(grid, N, bh, bw, limit) {
+    var n = N * N;
+    var full = (1 << N) - 1;
+    var rows = new Int32Array(N), cols = new Int32Array(N), boxes = new Int32Array(N);
+    var g = Int8Array.from(grid);
+    var i, r, c, b, bit;
+    for (i = 0; i < n; i++) {
+      if (!g[i]) continue;
+      r = Math.floor(i / N); c = i % N; b = boxOf(N, bh, bw, r, c);
+      bit = 1 << (g[i] - 1);
+      if ((rows[r] & bit) || (cols[c] & bit) || (boxes[b] & bit)) return 0;
+      rows[r] |= bit; cols[c] |= bit; boxes[b] |= bit;
+    }
+    var count = 0;
+    function rec() {
+      var best = -1, bestMask = 0, bestCnt = 99;
+      for (var k = 0; k < n; k++) {
+        if (g[k]) continue;
+        var rr = Math.floor(k / N), cc = k % N, bb = boxOf(N, bh, bw, rr, cc);
+        var avail = full & ~(rows[rr] | cols[cc] | boxes[bb]);
+        if (!avail) return;
+        var cnt = popcount(avail);
+        if (cnt < bestCnt) {
+          bestCnt = cnt; best = k; bestMask = avail;
+          if (cnt === 1) break;
+        }
+      }
+      if (best === -1) { count++; return; }
+      var br = Math.floor(best / N), bc = best % N, bbx = boxOf(N, bh, bw, br, bc);
+      var m = bestMask;
+      while (m) {
+        var bbit = m & -m; m ^= bbit;
+        g[best] = bitValue(bbit);
+        rows[br] |= bbit; cols[bc] |= bbit; boxes[bbx] |= bbit;
+        rec();
+        g[best] = 0;
+        rows[br] ^= bbit; cols[bc] ^= bbit; boxes[bbx] ^= bbit;
+        if (count >= limit) return;
+      }
+    }
+    rec();
+    return count;
+  }
+
+  /* ---------- fill a complete valid grid at random ---------- */
+  function fillSolution(rng, N, bh, bw) {
+    var n = N * N, full = (1 << N) - 1;
+    var g = new Int8Array(n);
+    var rows = new Int32Array(N), cols = new Int32Array(N), boxes = new Int32Array(N);
+    function rec(pos) {
+      if (pos === n) return true;
+      var r = Math.floor(pos / N), c = pos % N, b = boxOf(N, bh, bw, r, c);
+      var avail = full & ~(rows[r] | cols[c] | boxes[b]);
+      if (!avail) return false;
+      var digits = [];
+      var m = avail;
+      while (m) { var bit0 = m & -m; m ^= bit0; digits.push(bit0); }
+      for (var i = digits.length - 1; i > 0; i--) {
+        var j = Math.floor(rng() * (i + 1));
+        var t = digits[i]; digits[i] = digits[j]; digits[j] = t;
+      }
+      for (var k = 0; k < digits.length; k++) {
+        var bit = digits[k];
+        g[pos] = bitValue(bit);
+        rows[r] |= bit; cols[c] |= bit; boxes[b] |= bit;
+        if (rec(pos + 1)) return true;
+        g[pos] = 0;
+        rows[r] ^= bit; cols[c] ^= bit; boxes[b] ^= bit;
+      }
+      return false;
+    }
+    rec(0);
+    return g;
+  }
+
+  /* ---------- gentle solver: naked + hidden singles only ---------- */
+  function solveSingles(grid, N, bh, bw) {
+    var n = N * N, full = (1 << N) - 1;
+    var g = Int8Array.from(grid);
+    var rows = new Int32Array(N), cols = new Int32Array(N), boxes = new Int32Array(N);
+    var i, r, c, b;
+    var filled = 0;
+    for (i = 0; i < n; i++) {
+      if (!g[i]) continue;
+      r = Math.floor(i / N); c = i % N; b = boxOf(N, bh, bw, r, c);
+      var bit = 1 << (g[i] - 1);
+      if ((rows[r] & bit) || (cols[c] & bit) || (boxes[b] & bit)) return false;
+      rows[r] |= bit; cols[c] |= bit; boxes[b] |= bit; filled++;
+    }
+    var bpr = N / bw;
+    var units = [];
+    for (r = 0; r < N; r++) { var rowU = []; for (c = 0; c < N; c++) rowU.push(r * N + c); units.push(rowU); }
+    for (c = 0; c < N; c++) { var colU = []; for (r = 0; r < N; r++) colU.push(r * N + c); units.push(colU); }
+    for (b = 0; b < N; b++) {
+      var br = Math.floor(b / bpr) * bh, bc = (b % bpr) * bw, boxU = [];
+      for (var dr = 0; dr < bh; dr++) for (var dc = 0; dc < bw; dc++) boxU.push((br + dr) * N + bc + dc);
+      units.push(boxU);
+    }
+    function place(idx, bit) {
+      var rr = Math.floor(idx / N), cc = idx % N, bb = boxOf(N, bh, bw, rr, cc);
+      g[idx] = bitValue(bit);
+      rows[rr] |= bit; cols[cc] |= bit; boxes[bb] |= bit;
+      filled++;
+    }
+    var guard = 0;
+    while (filled < n && guard++ < n * 4 + 20) {
+      var progress = false;
+      var cand = new Int32Array(n), hasCand = new Uint8Array(n);
+      var contradiction = false;
+      for (i = 0; i < n; i++) {
+        if (g[i]) continue;
+        r = Math.floor(i / N); c = i % N; b = boxOf(N, bh, bw, r, c);
+        var av = full & ~(rows[r] | cols[c] | boxes[b]);
+        if (!av) { contradiction = true; break; }
+        if ((av & (av - 1)) === 0) {
+          place(i, av);
+          progress = true;
+        } else {
+          cand[i] = av; hasCand[i] = 1;
+        }
+      }
+      if (contradiction) return false;
+      if (progress) continue;
+      var placedSomething = false;
+      for (var u = 0; u < units.length && !placedSomething; u++) {
+        var cells = units[u];
+        for (var d = 0; d < N && !placedSomething; d++) {
+          var dbit = 1 << d;
+          var spot = -1, cnt = 0, already = false;
+          for (var k = 0; k < cells.length; k++) {
+            var ci = cells[k];
+            if (g[ci]) { if (g[ci] === d + 1) { already = true; break; } continue; }
+            if (hasCand[ci] && (cand[ci] & dbit)) { cnt++; spot = ci; }
+          }
+          if (already) continue;
+          if (cnt === 0) return false;
+          if (cnt === 1) {
+            place(spot, dbit);
+            placedSomething = true;
+            progress = true;
+          }
+        }
+      }
+      if (!progress) return false;
+    }
+    return filled === n;
+  }
+
+  /* ---------- dig holes from a full solution ---------- */
+  function dig(rng, L, sol) {
+    var N = L.N, n = N * N;
+    var puz = Int8Array.from(sol);
+    var order = shuffle(Array.from({ length: n }, function (_, i) { return i; }), rng);
+    var givens = n;
+    for (var oi = 0; oi < order.length; oi++) {
+      if (givens <= L.target) break;
+      var i = order[oi];
+      if (!puz[i]) continue;
+      var j = n - 1 - i;
+      var rm = (j !== i && puz[j]) ? [i, j] : [i];
+      if (givens - rm.length < L.target - 1) continue;
+      for (var a = 0; a < rm.length; a++) puz[rm[a]] = 0;
+      var ok = countSolutions(puz, N, L.bh, L.bw, 2) === 1;
+      if (ok && L.singles) ok = solveSingles(puz, N, L.bh, L.bw);
+      if (!ok) {
+        for (var bk = 0; bk < rm.length; bk++) puz[rm[bk]] = sol[rm[bk]];
+      } else {
+        givens -= rm.length;
+      }
+    }
+    return { puzzle: puz, givens: givens };
+  }
+
+  function generate(levelKey, seed) {
+    var L = LEVELS[levelKey];
+    if (!L) throw new Error("unknown level " + levelKey);
+    seed = seed >>> 0;
+    var chosen = null;
+    for (var attempt = 0; attempt < 120; attempt++) {
+      var rng = mulberry32((seed + Math.imul(attempt, 0x9E3779B1)) >>> 0);
+      var sol = fillSolution(rng, L.N, L.bh, L.bw);
+      var d = dig(rng, L, sol);
+      if (!chosen || d.givens < chosen.givens) chosen = { sol: sol, d: d };
+      if (d.givens <= L.maxGivens) { chosen = { sol: sol, d: d }; break; }
+    }
+    return {
+      level: L.key,
+      seed: seed,
+      N: L.N,
+      bh: L.bh,
+      bw: L.bw,
+      givenCount: chosen.d.givens,
+      givens: toMatrix(chosen.d.puzzle, L.N),
+      solution: toMatrix(chosen.sol, L.N)
+    };
+  }
+
+  function dailySeed(dateStr, levelKey) {
+    return hashSeed("studio-romy-daily|" + dateStr + "|" + levelKey);
+  }
+
+  global.SRSudokuEngine = {
+    LEVELS: LEVELS,
+    hashSeed: hashSeed,
+    dailySeed: dailySeed,
+    generate: generate,
+    countSolutions: function (matrix, bh, bw, limit) {
+      var N = matrix.length;
+      return countSolutions(fromMatrix(matrix), N, bh, bw, limit || 2);
+    },
+    solveSingles: function (matrix, bh, bw) {
+      var N = matrix.length;
+      return solveSingles(fromMatrix(matrix), N, bh, bw);
+    },
+    boxOf: boxOf
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var E = window.SRSudokuEngine;
+  var LEVEL_ORDER = ["6e", "9e", "9m", "9g"];
+  var SCALES = [0.9, 1.0, 1.15, 1.3];
+  var PRINT_WORDS_URL = "https://www.etsy.com/listing/4648122803";
+  var SHOP_URL = "https://www.etsy.com/shop/StudioRomyKR";
+
+  var DATA = {
+    en: {
+      docTitle: "Free Large Print Sudoku for Seniors — 6×6 & 9×9, Printable | StudioRomyKR",
+      title: "Large Print Sudoku",
+      hintLine: "Tap a cell, then tap a number",
+      dailyBadge: "☀ Daily · {d}",
+      practiceBadge: "Practice puzzle",
+      levels: {
+        "6e": { main: "6×6", sub: "Easy" },
+        "9e": { main: "9×9", sub: "Easy" },
+        "9m": { main: "9×9", sub: "Medium" },
+        "9g": { main: "9×9", sub: "Gentle Hard" }
+      },
+      levelFull: function (k) { return this.levels[k].main + " " + this.levels[k].sub; },
+      notesOn: "✏️ Notes: On",
+      notesOff: "✏️ Notes: Off",
+      undoBtn: "↶ Undo",
+      eraseBtn: "⌫ Erase",
+      hintBtn: "💡 Hint",
+      checkBtn: "✓ Check",
+      textSizeTitle: "Text Size",
+      mistakesLabel: "Show mistakes",
+      printTitleLabel: "Print This Puzzle",
+      printKeyLabel: "Include answer key",
+      printNote: "Clean black & white sheet with this grid. Your print dialog shows the preview.",
+      printBtn: "🖨 Print / Preview",
+      dailyTitle: "Daily & Fresh Puzzles",
+      dailyNote: "The Daily puzzle is the same for everyone today. New Puzzle makes a fresh grid any time.",
+      dailyBtn: "☀ Today's Daily",
+      newBtn: "✨ New Puzzle",
+      storeTitle: "More Large Print Puzzles from StudioRomyKR",
+      storeDesc: "Enjoying the big numbers? Try 100 large print word searches for grown-ups, or 40 shaped word search puzzles for little ones — instant PDF downloads.",
+      storeWsBtn: "100 Large Print Word Search ($6.90)",
+      storeKidsBtn: "Kids 40 Shaped Puzzles ($3.90)",
+      kidsLink: "Try free Kids Shapes →",
+      visitShop: "Visit Shop",
+      footer: 'Free large print sudoku by <a href="' + SHOP_URL + '" target="_blank" rel="noopener noreferrer">StudioRomyKR</a> · No ads, no sign-up required',
+      toastGiven: "That number is part of the puzzle — pick an empty cell.",
+      toastSelectFirst: "Tap an empty cell first, then choose a number.",
+      toastNew: "A fresh puzzle is ready!",
+      toastDaily: "Today's Daily puzzle — good luck!",
+      toastDailyDone: "You already solved today's Daily — wonderful!",
+      toastHint: function (r, c, v) { return "Hint: row " + r + ", column " + c + " is " + v + "."; },
+      toastHintAll: "Nothing left to hint — you're done!",
+      toastCheckOk: "All good so far! Keep going.",
+      toastCheckDone: "Solved! Everything is correct.",
+      toastCheckBad: function (n) { return n + " cell" + (n > 1 ? "s" : "") + " need another look — marked in red."; },
+      toastNotesOn: "Notes on — tap numbers to pencil in small candidates.",
+      toastNotesOff: "Notes off — numbers go in big.",
+      toastUndo: "Undone.",
+      toastUndoEmpty: "Nothing to undo.",
+      toastFullWrong: "The grid is full — tap Check to find any slips.",
+      solvedPill: "Solved ✓",
+      modalTitle: "Puzzle solved! Wonderful job 🎉",
+      modalDesc: function (levelFull, kind, hints) {
+        return levelFull + " · " + kind + (hints ? " · " + hints + " hint" + (hints > 1 ? "s" : "") : "");
+      },
+      kindDaily: "Daily · {d}",
+      kindPractice: "Practice puzzle",
+      modalNext: "Next Puzzle",
+      modalClose: "Close",
+      modalStoreTitle: "Love these puzzles? The printable edition is ready:",
+      modalStoreBtn: "100 Large Print Word Search — $6.90 · Etsy",
+      modalShopBtn: "Visit StudioRomyKR Shop",
+      modalWsLink: "Play free Word Search →",
+      printBrand: "StudioRomyKR · Large Print Sudoku",
+      printInstruction: function (N) { return "Fill in every row, column, and box with the numbers 1–" + N + " once."; },
+      printAnswerTitle: "Answer Key",
+      printFoot: "Free puzzles · studioromykr.github.io/large-print-word-search-",
+      printDaily: "Daily",
+      printPractice: "Practice"
+    },
+    ko: {
+      docTitle: "무료 큰글씨 스도쿠 — 6×6·9×9 초보자용, 인쇄 가능 | StudioRomyKR",
+      title: "큰글씨 스도쿠",
+      hintLine: "칸을 누르고 숫자를 탭하세요",
+      dailyBadge: "☀ 오늘의 퍼즐 · {d}",
+      practiceBadge: "연습 퍼즐",
+      levels: {
+        "6e": { main: "6×6", sub: "쉬움" },
+        "9e": { main: "9×9", sub: "쉬움" },
+        "9m": { main: "9×9", sub: "보통" },
+        "9g": { main: "9×9", sub: "살짝 어려움" }
+      },
+      levelFull: function (k) { return this.levels[k].main + " " + this.levels[k].sub; },
+      notesOn: "✏️ 메모: 켜짐",
+      notesOff: "✏️ 메모: 꺼짐",
+      undoBtn: "↶ 되돌리기",
+      eraseBtn: "⌫ 지우기",
+      hintBtn: "💡 힌트",
+      checkBtn: "✓ 확인",
+      textSizeTitle: "글자 크기",
+      mistakesLabel: "실수 표시",
+      printTitleLabel: "이 퍼즐 인쇄하기",
+      printKeyLabel: "정답지 포함",
+      printNote: "이 격자를 깔끔한 흑백 종이로 인쇄해요. 인쇄 창에서 미리보기가 보여요.",
+      printBtn: "🖨 인쇄 미리보기",
+      dailyTitle: "오늘의 퍼즐 · 새 퍼즐",
+      dailyNote: "오늘의 퍼즐은 모두 같은 문제예요. 새 퍼즐은 언제든 새로 만들 수 있어요.",
+      dailyBtn: "☀ 오늘의 퍼즐",
+      newBtn: "✨ 새 퍼즐",
+      storeTitle: "StudioRomyKR 다른 큰글씨 퍼즐",
+      storeDesc: "큰 글씨 퍼즐이 마음에 드시나요? 어른을 위한 큰글씨 워드서치 100판, 아이를 위한 모양 워드서치 40판을 PDF로 바로 받아 볼 수 있어요.",
+      storeWsBtn: "큰글씨 워드서치 100판 ($6.90)",
+      storeKidsBtn: "어린이 모양 워드서치 40판 ($3.90)",
+      kidsLink: "무료 어린이 모양 퍼즐 →",
+      visitShop: "샵 둘러보기",
+      footer: 'StudioRomyKR 무료 큰글씨 스도쿠 · 광고 없음, 가입 없음',
+      toastGiven: "문제로 주어진 숫자예요 — 빈칸을 골라 주세요.",
+      toastSelectFirst: "먼저 빈칸을 누르고 숫자를 골라 주세요.",
+      toastNew: "새 퍼즐을 준비했어요!",
+      toastDaily: "오늘의 퍼즐이에요. 화이팅!",
+      toastDailyDone: "오늘의 퍼즐은 이미 완성하셨어요. 멋져요!",
+      toastHint: function (r, c, v) { return "힌트: " + r + "행 " + c + "열은 " + v + "예요."; },
+      toastHintAll: "더 알려 줄 칸이 없어요!",
+      toastCheckOk: "지금까지 모두 맞아요! 이어서 해 보세요.",
+      toastCheckDone: "완성! 모두 맞아요.",
+      toastCheckBad: function (n) { return n + "칸을 다시 봐 주세요 — 빨간색으로 표시했어요."; },
+      toastNotesOn: "메모 켜짐 — 숫자를 눌러 작은 후보수를 적어 보세요.",
+      toastNotesOff: "메모 꺼짐 — 숫자가 크게 들어가요.",
+      toastUndo: "되돌렸어요.",
+      toastUndoEmpty: "되돌릴 내용이 없어요.",
+      toastFullWrong: "칸을 다 채웠어요 — 확인을 눌러 틀린 곳을 찾아보세요.",
+      solvedPill: "완성 ✓",
+      modalTitle: "퍼즐 완성! 정말 잘하셨어요 🎉",
+      modalDesc: function (levelFull, kind, hints) {
+        return levelFull + " · " + kind + (hints ? " · 힌트 " + hints + "번" : "");
+      },
+      kindDaily: "오늘의 퍼즐 · {d}",
+      kindPractice: "연습 퍼즐",
+      modalNext: "다음 퍼즐",
+      modalClose: "닫기",
+      modalStoreTitle: "더 풀어 보시겠어요? 인쇄용 책도 준비되어 있어요:",
+      modalStoreBtn: "큰글씨 워드서치 100판 — $6.90 · 엣시",
+      modalShopBtn: "StudioRomyKR 샵 둘러보기",
+      modalWsLink: "무료 단어찾기 놀러가기 →",
+      printBrand: "StudioRomyKR · 큰글씨 스도쿠",
+      printInstruction: function (N) { return "가로·세로·상자에 1–" + N + "를 겹치지 않게 한 번씩 채워 주세요."; },
+      printAnswerTitle: "정답",
+      printFoot: "무료 퍼즐 · studioromykr.github.io/large-print-word-search-",
+      printDaily: "오늘의 퍼즐",
+      printPractice: "연습 퍼즐"
+    }
+  };
+
+  function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  var lang = safeGet("sr_sd_lang") === "ko" ? "ko" : "en";
+  var scaleIdx = clamp(parseInt(safeGet("sr_sd_scale") || "1", 10) || 1, 0, 3);
+  var showMistakes = safeGet("sr_sd_mistakes") !== "0";
+  var includeKey = safeGet("sr_sd_print_key") === "1";
+  var savedLevel = safeGet("sr_sd_level");
+  var currentLevel = LEVEL_ORDER.indexOf(savedLevel) >= 0 ? savedLevel : "9e";
+  var notesMode = false;
+  var selected = null;
+  var game = null;
+  var undoStack = [];
+  var checkTimer = null;
+
+  var elTitle = document.getElementById("appTitle");
+  var elPill = document.getElementById("progressPill");
+  var elLevelsNav = document.getElementById("levelsNav");
+  var elHintText = document.getElementById("hintText");
+  var elDailyBadge = document.getElementById("dailyBadge");
+  var elBoard = document.getElementById("board");
+  var elPad = document.getElementById("pad");
+  var elNotesBtn = document.getElementById("notesBtn");
+  var elUndoBtn = document.getElementById("undoBtn");
+  var elEraseBtn = document.getElementById("eraseBtn");
+  var elHintBtn = document.getElementById("hintBtn");
+  var elCheckBtn = document.getElementById("checkBtn");
+  var elToast = document.getElementById("toast");
+  var elTextSizeTitle = document.getElementById("textSizeTitle");
+  var elFontMinus = document.getElementById("fontMinusBtn");
+  var elFontPlus = document.getElementById("fontPlusBtn");
+  var elSizeSample = document.getElementById("sizeSample");
+  var elMistakesLabel = document.getElementById("mistakesLabel");
+  var elMistakesBtn = document.getElementById("mistakesBtn");
+  var elPrintTitleLabel = document.getElementById("printTitleLabel");
+  var elPrintKeyChk = document.getElementById("printKeyChk");
+  var elPrintKeyLabel = document.getElementById("printKeyLabel");
+  var elPrintBtn = document.getElementById("printBtn");
+  var elPrintNote = document.getElementById("printNote");
+  var elDailyTitle = document.getElementById("dailyTitle");
+  var elDailyNote = document.getElementById("dailyNote");
+  var elDailyBtn = document.getElementById("dailyBtn");
+  var elNewBtn = document.getElementById("newBtn");
+  var elStoreTitle = document.getElementById("storeTitle");
+  var elStoreDesc = document.getElementById("storeDesc");
+  var elStoreWsBtn = document.getElementById("storeWsBtn");
+  var elStoreKidsBtn = document.getElementById("storeKidsBtn");
+  var elKidsLink = document.getElementById("kidsLink");
+  var elVisitShop = document.getElementById("visitShop");
+  var elFooter = document.getElementById("footer");
+  var elModal = document.getElementById("modal");
+  var elModalTitle = document.getElementById("modalTitle");
+  var elModalDesc = document.getElementById("modalDesc");
+  var elModalNext = document.getElementById("modalNextBtn");
+  var elModalClose = document.getElementById("modalCloseBtn");
+  var elModalStoreTitle = document.getElementById("modalStoreTitle");
+  var elModalStoreBtn = document.getElementById("modalStoreBtn");
+  var elModalShopBtn = document.getElementById("modalShopBtn");
+  var elModalWsLink = document.getElementById("modalWsLink");
+  var elPrintSheet = document.getElementById("printSheet");
+  var elNotes = [];
+
+  function t() { return DATA[lang]; }
+
+  /* ---------- dates & formatting ---------- */
+  function dateKey(d) {
+    d = d || new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function fmtShort(d) {
+    try {
+      return new Intl.DateTimeFormat(lang === "ko" ? "ko-KR" : "en-US", { month: "short", day: "numeric" }).format(d);
+    } catch (e) { return dateKey(d); }
+  }
+  function fmtLong(d) {
+    try {
+      return new Intl.DateTimeFormat(lang === "ko" ? "ko-KR" : "en-US", { year: "numeric", month: "long", day: "numeric" }).format(d);
+    } catch (e) { return dateKey(d); }
+  }
+  function todayKey() { return dateKey(new Date()); }
+
+  /* ---------- tiny audio chime (no external files) ---------- */
+  function playChime(kind) {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      var ctx = new AC();
+      var now = ctx.currentTime;
+      var notes = kind === "win" ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 880];
+      notes.forEach(function (freq, i) {
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now + i * 0.08);
+        gain.gain.setValueAtTime(0.001, now + i * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.1, now + i * 0.08 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.28);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now + i * 0.08);
+        osc.stop(now + i * 0.08 + 0.3);
+      });
+    } catch (e) {}
+  }
+
+  function showToast(msg) {
+    elToast.textContent = msg;
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () {
+      if (elToast.textContent === msg) elToast.textContent = "";
+    }, 2800);
+  }
+
+  /* ---------- state persistence ---------- */
+  function stateKey(level) { return "sr_sd_v1_" + level; }
+  function readState(level) {
+    var raw = safeGet(stateKey(level));
+    if (!raw) return null;
+    try {
+      var s = JSON.parse(raw);
+      if (!s || typeof s.seed !== "number") return null;
+      return s;
+    } catch (e) { return null; }
+  }
+  function saveState() {
+    if (!game) return;
+    var st = {
+      seed: game.seed,
+      isDaily: game.isDaily,
+      dailyKey: game.dailyKey,
+      values: Array.prototype.slice.call(game.values),
+      notes: Array.prototype.slice.call(game.notes),
+      hinted: Array.from(game.hinted),
+      hintsUsed: game.hintsUsed,
+      solved: game.solved
+    };
+    safeSet(stateKey(game.level), JSON.stringify(st));
+  }
+
+  /* ---------- game setup ---------- */
+  function peersTable(N, bh, bw) {
+    var table = [];
+    for (var i = 0; i < N * N; i++) {
+      var r = Math.floor(i / N), c = i % N, seen = {}, list = [];
+      var k, rr, cc;
+      for (k = 0; k < N; k++) { var a = r * N + k; if (a !== i && !seen[a]) { seen[a] = 1; list.push(a); } }
+      for (k = 0; k < N; k++) { var b = k * N + c; if (b !== i && !seen[b]) { seen[b] = 1; list.push(b); } }
+      var r0 = Math.floor(r / bh) * bh, c0 = Math.floor(c / bw) * bw;
+      for (rr = r0; rr < r0 + bh; rr++) for (cc = c0; cc < c0 + bw; cc++) {
+        var d = rr * N + cc;
+        if (d !== i && !seen[d]) { seen[d] = 1; list.push(d); }
+      }
+      table.push(list);
+    }
+    return table;
+  }
+
+  function startGame(levelKey, seed, isDaily, restore) {
+    var gen = E.generate(levelKey, seed >>> 0);
+    var N = gen.N, n = N * N;
+    var values = new Int8Array(n), notes = new Int32Array(n), hinted = new Set(), hintsUsed = 0, solved = false;
+    for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) values[r * N + c] = gen.givens[r][c];
+    if (restore) {
+      if (restore.values && restore.values.length === n) {
+        for (var i = 0; i < n; i++) {
+          var rr = Math.floor(i / N), cc = i % N;
+          if (gen.givens[rr][cc]) continue;
+          var v = restore.values[i] | 0;
+          values[i] = (v >= 0 && v <= N) ? v : 0;
+        }
+      }
+      if (restore.notes && restore.notes.length === n) {
+        for (var j = 0; j < n; j++) {
+          var rj = Math.floor(j / N), cj = j % N;
+          if (gen.givens[rj][cj]) continue;
+          notes[j] = (restore.notes[j] | 0) & ((1 << N) - 1);
+        }
+      }
+      if (Array.isArray(restore.hinted)) restore.hinted.forEach(function (idx) { if (idx >= 0 && idx < n) hinted.add(idx); });
+      hintsUsed = restore.hintsUsed | 0;
+    }
+    game = {
+      level: levelKey, seed: seed >>> 0, isDaily: !!isDaily,
+      dailyKey: isDaily ? todayKey() : null,
+      N: N, bh: gen.bh, bw: gen.bw,
+      givens: gen.givens, solution: gen.solution, givenCount: gen.givenCount,
+      values: values, notes: notes, hinted: hinted,
+      hintsUsed: hintsUsed, solved: false,
+      peers: peersTable(N, gen.bh, gen.bw),
+      cells: []
+    };
+    undoStack = [];
+    selected = null;
+    elToast.textContent = "";
+    game.solved = isSolved();
+    buildBoard();
+    buildPad();
+    updateAll();
+    saveState();
+  }
+
+  function loadLevel(levelKey, opts) {
+    opts = opts || {};
+    currentLevel = levelKey;
+    safeSet("sr_sd_level", levelKey);
+    if (!opts.force) {
+      var saved = readState(levelKey);
+      if (saved) {
+        // a Daily save from an earlier day is replaced by today's Daily
+        if (!saved.isDaily || saved.dailyKey === todayKey()) {
+          startGame(levelKey, saved.seed, saved.isDaily, saved);
+          renderLevels();
+          return;
+        }
+      }
+    }
+    var seed, isDaily;
+    if (opts.seed !== undefined) { seed = opts.seed >>> 0; isDaily = false; }
+    else { seed = E.dailySeed(todayKey(), levelKey); isDaily = true; }
+    startGame(levelKey, seed, isDaily, null);
+    renderLevels();
+  }
+
+  function newPuzzle() {
+    var seed = Math.floor(Math.random() * 0xFFFFFFFF) >>> 0;
+    loadLevel(currentLevel, { force: true, seed: seed });
+    showToast(t().toastNew);
+  }
+
+  function loadDaily() {
+    var seed = E.dailySeed(todayKey(), currentLevel);
+    var saved = readState(currentLevel);
+    if (saved && saved.isDaily && saved.dailyKey === todayKey() && saved.seed === seed) {
+      startGame(currentLevel, saved.seed, true, saved);
+      renderLevels();
+      showToast(saved.solved ? t().toastDailyDone : t().toastDaily);
+      return;
+    }
+    loadLevel(currentLevel, { force: true });
+    showToast(t().toastDaily);
+  }
+
+  /* ---------- rendering ---------- */
+  function applyStaticCopy() {
+    var d = t();
+    document.documentElement.lang = lang;
+    document.title = d.docTitle;
+    elTitle.textContent = d.title;
+    elHintText.textContent = d.hintLine;
+    elNotesBtn.textContent = notesMode ? d.notesOn : d.notesOff;
+    elUndoBtn.textContent = d.undoBtn;
+    elEraseBtn.textContent = d.eraseBtn;
+    elHintBtn.textContent = d.hintBtn;
+    elCheckBtn.textContent = d.checkBtn;
+    elTextSizeTitle.textContent = d.textSizeTitle;
+    elMistakesLabel.textContent = d.mistakesLabel;
+    elPrintTitleLabel.textContent = d.printTitleLabel;
+    elPrintKeyLabel.textContent = d.printKeyLabel;
+    elPrintNote.textContent = d.printNote;
+    elPrintBtn.textContent = d.printBtn;
+    elDailyTitle.textContent = d.dailyTitle;
+    elDailyNote.textContent = d.dailyNote;
+    elDailyBtn.textContent = d.dailyBtn;
+    elNewBtn.textContent = d.newBtn;
+    elStoreTitle.textContent = d.storeTitle;
+    elStoreDesc.textContent = d.storeDesc;
+    elStoreWsBtn.textContent = d.storeWsBtn;
+    elStoreKidsBtn.textContent = d.storeKidsBtn;
+    elKidsLink.textContent = d.kidsLink;
+    elVisitShop.textContent = d.visitShop;
+    elFooter.innerHTML = d.footer;
+    elModalTitle.textContent = d.modalTitle;
+    elModalNext.textContent = d.modalNext;
+    elModalClose.textContent = d.modalClose;
+    elModalStoreTitle.textContent = d.modalStoreTitle;
+    elModalStoreBtn.textContent = d.modalStoreBtn;
+    elModalShopBtn.textContent = d.modalShopBtn;
+    elModalWsLink.textContent = d.modalWsLink;
+    document.querySelectorAll(".lang-btn").forEach(function (b) {
+      b.classList.toggle("active", b.dataset.lang === lang);
+      b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
+    });
+    updateModalDesc();
+  }
+
+  function renderLevels() {
+    var d = t();
+    elLevelsNav.innerHTML = "";
+    LEVEL_ORDER.forEach(function (key) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "level-btn";
+      btn.dataset.level = key;
+      if (game && game.level === key) btn.classList.add("active");
+      var saved = readState(key);
+      if (saved && saved.solved) btn.classList.add("completed");
+      var main = document.createElement("span");
+      main.className = "lv-main";
+      main.textContent = d.levels[key].main;
+      var sub = document.createElement("span");
+      sub.className = "lv-sub";
+      sub.textContent = d.levels[key].sub;
+      var done = document.createElement("span");
+      done.className = "done-mark";
+      done.textContent = "✓";
+      sub.appendChild(done);
+      btn.appendChild(main);
+      btn.appendChild(sub);
+      btn.addEventListener("click", function () {
+        if (currentLevel === key && game) return;
+        loadLevel(key);
+      });
+      elLevelsNav.appendChild(btn);
+    });
+  }
+
+  function cellIndex(r, c) { return r * game.N + c; }
+
+  function buildBoard() {
+    var N = game.N;
+    elBoard.style.setProperty("--sd-n", N);
+    elBoard.innerHTML = "";
+    game.cells = [];
+    elNotes = [];
+    for (var r = 0; r < N; r++) {
+      for (var c = 0; c < N; c++) {
+        var idx = r * N + c;
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sd-cell";
+        btn.dataset.idx = idx;
+        btn.dataset.r = r;
+        btn.dataset.c = c;
+        if (c < N - 1 && (c + 1) % game.bw === 0) btn.classList.add("box-r");
+        if (r < N - 1 && (r + 1) % game.bh === 0) btn.classList.add("box-b");
+        var val = document.createElement("span");
+        val.className = "val";
+        btn.appendChild(val);
+        var noteWrap = document.createElement("span");
+        noteWrap.className = "notes";
+        noteWrap.setAttribute("aria-hidden", "true");
+        for (var dgt = 1; dgt <= N; dgt++) {
+          var ns = document.createElement("span");
+          noteWrap.appendChild(ns);
+        }
+        btn.appendChild(noteWrap);
+        btn.addEventListener("click", onCellClick);
+        elBoard.appendChild(btn);
+        game.cells.push(btn);
+        elNotes.push(noteWrap);
+      }
+    }
+    fitFont();
+  }
+
+  function buildPad() {
+    var N = game.N;
+    elPad.className = "pad " + (N === 9 ? "cols9" : "cols6");
+    elPad.innerHTML = "";
+    for (var d = 1; d <= N; d++) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "pad-btn";
+      b.dataset.d = d;
+      b.setAttribute("aria-label", String(d));
+      var num = document.createElement("span");
+      num.textContent = String(d);
+      b.appendChild(num);
+      var left = document.createElement("span");
+      left.className = "pad-left";
+      b.appendChild(left);
+      b.addEventListener("click", (function (digit) {
+        return function () { inputDigit(digit); };
+      })(d));
+      elPad.appendChild(b);
+    }
+  }
+
+  function fitFont() {
+    if (!game) return;
+    var w = elBoard.clientWidth || 340;
+    var cell = w / game.N;
+    var fs = cell * 0.56 * SCALES[scaleIdx];
+    fs = Math.min(fs, cell * 0.84);
+    elBoard.style.setProperty("--sd-font", fs.toFixed(1) + "px");
+    elBoard.style.setProperty("--note-font", Math.max(8, (game.N === 6 ? cell * 0.24 : cell * 0.19) * SCALES[scaleIdx]).toFixed(1) + "px");
+    elSizeSample.style.fontSize = (15 + scaleIdx * 4) + "px";
+  }
+
+  function isSolved() {
+    if (!game) return false;
+    var N = game.N;
+    for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) {
+      if (game.values[r * N + c] !== game.solution[r][c]) return false;
+    }
+    return true;
+  }
+
+  function updateAll() {
+    if (!game) return;
+    var N = game.N;
+    var d = t();
+    var selIdx = selected ? selected.r * N + selected.c : -1;
+    var selVal = selIdx >= 0 ? game.values[selIdx] : 0;
+    var sr = selected ? selected.r : -1, sc = selected ? selected.c : -1;
+    var boxR = selected ? Math.floor(sr / game.bh) : -1, boxC = selected ? Math.floor(sc / game.bw) : -1;
+    var filledCount = 0;
+
+    for (var i = 0; i < N * N; i++) {
+      var r = Math.floor(i / N), c = i % N;
+      var cell = game.cells[i];
+      var v = game.values[i];
+      var given = game.givens[r][c] !== 0;
+      var wrong = !given && v !== 0 && v !== game.solution[r][c];
+      if (v) filledCount++;
+      cell.querySelector(".val").textContent = v ? String(v) : "";
+
+      var noteMask = game.notes[i];
+      var hasNotes = !v && noteMask !== 0;
+      var noteSpans = elNotes[i].children;
+      for (var k = 0; k < noteSpans.length; k++) {
+        noteSpans[k].textContent = (noteMask & (1 << k)) ? String(k + 1) : "";
+      }
+
+      cell.classList.toggle("given", given);
+      cell.classList.toggle("user", !given && v !== 0);
+      cell.classList.toggle("has-notes", hasNotes);
+      cell.classList.toggle("wrong", wrong && showMistakes);
+      cell.classList.toggle("hinted", game.hinted.has(i) && v === game.solution[r][c] && !given);
+      cell.classList.toggle("selected", selected !== null && r === sr && c === sc);
+      var isPeer = selected !== null && i !== selIdx && (r === sr || c === sc || (Math.floor(r / game.bh) === boxR && Math.floor(c / game.bw) === boxC));
+      cell.classList.toggle("peer", isPeer);
+      cell.classList.toggle("same", selected !== null && selVal !== 0 && v === selVal && i !== selIdx);
+
+      var label = "row " + (r + 1) + ", column " + (c + 1) + ": ";
+      if (v) label += v + (given ? " (given)" : "");
+      else if (hasNotes) {
+        var nsList = [];
+        for (var q = 0; q < noteSpans.length; q++) if (noteMask & (1 << q)) nsList.push(q + 1);
+        label += "notes " + nsList.join(" ");
+      } else label += "empty";
+      cell.setAttribute("aria-label", label);
+      cell.setAttribute("aria-pressed", selected !== null && r === sr && c === sc ? "true" : "false");
+    }
+
+    // pad remaining counts
+    var padBtns = elPad.querySelectorAll(".pad-btn");
+    padBtns.forEach(function (b) {
+      var digit = parseInt(b.dataset.d, 10);
+      var placed = 0;
+      for (var j = 0; j < N * N; j++) {
+        var rj = Math.floor(j / N), cj = j % N;
+        if (game.values[j] === digit && game.solution[rj][cj] === digit) placed++;
+      }
+      var remain = N - placed;
+      var done = remain <= 0;
+      b.classList.toggle("done", done);
+      b.querySelector(".pad-left").textContent = done ? "✓" : String(remain);
+    });
+
+    // status pill
+    if (game.solved) elPill.textContent = d.solvedPill;
+    else elPill.textContent = filledCount + " / " + (N * N);
+
+    // badge
+    var badge = game.isDaily ? d.dailyBadge.replace("{d}", fmtShort(new Date())) : d.practiceBadge;
+    elDailyBadge.textContent = badge;
+
+    // static button states
+    elNotesBtn.setAttribute("aria-pressed", notesMode ? "true" : "false");
+    elNotesBtn.textContent = notesMode ? d.notesOn : d.notesOff;
+    elMistakesBtn.setAttribute("aria-checked", showMistakes ? "true" : "false");
+    elPrintKeyChk.checked = includeKey;
+    elFontMinus.disabled = scaleIdx <= 0;
+    elFontPlus.disabled = scaleIdx >= SCALES.length - 1;
+    elFontMinus.style.opacity = scaleIdx <= 0 ? "0.45" : "1";
+    elFontPlus.style.opacity = scaleIdx >= SCALES.length - 1 ? "0.45" : "1";
+  }
+
+  /* ---------- actions ---------- */
+  function onCellClick(e) {
+    if (!game) return;
+    var idx = parseInt(e.currentTarget.dataset.idx, 10);
+    var r = Math.floor(idx / game.N), c = idx % game.N;
+    if (selected && selected.r === r && selected.c === c) {
+      selected = null;
+    } else {
+      selected = { r: r, c: c };
+    }
+    updateAll();
+  }
+
+  function snap(i) {
+    return { i: i, v: game.values[i], n: game.notes[i], h: game.hinted.has(i) };
+  }
+  function pushUndo(changes) {
+    undoStack.push(changes);
+    if (undoStack.length > 200) undoStack.shift();
+  }
+  function applySnaps(changes) {
+    changes.forEach(function (s) {
+      game.values[s.i] = s.v;
+      game.notes[s.i] = s.n;
+      if (s.h) game.hinted.add(s.i); else game.hinted.delete(s.i);
+    });
+  }
+
+  function inputDigit(d) {
+    if (!game) return;
+    var tt = t();
+    if (game.solved) { showToast(tt.toastCheckDone); return; }
+    if (!selected) { showToast(tt.toastSelectFirst); return; }
+    var N = game.N, r = selected.r, c = selected.c, i = r * N + c;
+    if (game.givens[r][c]) { showToast(tt.toastGiven); return; }
+    var bit = 1 << (d - 1);
+
+    if (notesMode) {
+      var ch = [snap(i)];
+      if (game.values[i]) { game.values[i] = 0; game.hinted.delete(i); }
+      game.notes[i] ^= bit;
+      pushUndo(ch);
+      afterChange();
+      return;
+    }
+
+    if (game.values[i] === d) return;
+
+    var affected = [i];
+    game.peers[i].forEach(function (p) { if (game.notes[p] & bit) affected.push(p); });
+    var changes = affected.map(snap);
+    game.values[i] = d;
+    game.notes[i] = 0;
+    game.hinted.delete(i);
+    for (var k = 1; k < affected.length; k++) game.notes[affected[k]] &= ~bit;
+    pushUndo(changes);
+    afterChange();
+    afterFillCheck();
+  }
+
+  function doErase() {
+    if (!game) return;
+    var tt = t();
+    if (!selected) { showToast(tt.toastSelectFirst); return; }
+    if (game.solved) return;
+    var N = game.N, i = selected.r * N + selected.c;
+    if (game.givens[selected.r][selected.c]) { showToast(tt.toastGiven); return; }
+    if (!game.values[i] && !game.notes[i]) return;
+    pushUndo([snap(i)]);
+    game.values[i] = 0;
+    game.notes[i] = 0;
+    game.hinted.delete(i);
+    afterChange();
+  }
+
+  function doUndo() {
+    if (!game) return;
+    var tt = t();
+    if (!undoStack.length) { showToast(tt.toastUndoEmpty); return; }
+    var entry = undoStack.pop();
+    applySnaps(entry);
+    game.solved = isSolved();
+    showToast(tt.toastUndo);
+    afterChange();
+  }
+
+  function doHint() {
+    if (!game) return;
+    var tt = t();
+    if (game.solved) { showToast(tt.toastCheckDone); return; }
+    var N = game.N, target = -1;
+    if (selected) {
+      var si = selected.r * N + selected.c;
+      if (game.givens[selected.r][selected.c] === 0 && game.values[si] !== game.solution[selected.r][selected.c]) target = si;
+    }
+    if (target < 0) {
+      var cands = [];
+      for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) {
+        var idx = r * N + c;
+        if (game.givens[r][c] === 0 && game.values[idx] !== game.solution[r][c]) cands.push(idx);
+      }
+      if (!cands.length) { showToast(tt.toastHintAll); return; }
+      target = cands[Math.floor(Math.random() * cands.length)];
+    }
+    var tr = Math.floor(target / N), tc = target % N, val = game.solution[tr][tc];
+    var bit = 1 << (val - 1);
+    var affected = [target];
+    game.peers[target].forEach(function (p) { if (game.notes[p] & bit) affected.push(p); });
+    var changes = affected.map(snap);
+    game.values[target] = val;
+    game.notes[target] = 0;
+    game.hinted.add(target);
+    game.hintsUsed++;
+    for (var k = 1; k < affected.length; k++) game.notes[affected[k]] &= ~bit;
+    pushUndo(changes);
+    selected = { r: tr, c: tc };
+    showToast(tt.toastHint(tr + 1, tc + 1, val));
+    playChime("found");
+    var cellEl = game.cells[target];
+    cellEl.classList.remove("hint-flash");
+    void cellEl.offsetWidth;
+    cellEl.classList.add("hint-flash");
+    setTimeout(function () { cellEl.classList.remove("hint-flash"); }, 1300);
+    afterChange();
+    afterFillCheck();
+  }
+
+  function doCheck() {
+    if (!game) return;
+    var tt = t(), N = game.N;
+    var wrong = [], empties = 0;
+    for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) {
+      var i = r * N + c;
+      if (!game.values[i]) { empties++; continue; }
+      if (game.values[i] !== game.solution[r][c]) wrong.push(i);
+    }
+    if (!wrong.length) {
+      showToast(empties ? tt.toastCheckOk : tt.toastCheckDone);
+      return;
+    }
+    showToast(tt.toastCheckBad(wrong.length));
+    wrong.forEach(function (i) {
+      var el = game.cells[i];
+      el.classList.add("check-wrong");
+    });
+    clearTimeout(checkTimer);
+    checkTimer = setTimeout(function () {
+      elBoard.querySelectorAll(".check-wrong").forEach(function (e) { e.classList.remove("check-wrong"); });
+    }, 2900);
+  }
+
+  function afterFillCheck() {
+    var N = game.N, filled = 0, correct = 0;
+    for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) {
+      var v = game.values[r * N + c];
+      if (v) filled++;
+      if (v === game.solution[r][c]) correct++;
+    }
+    if (filled === N * N) {
+      if (correct === N * N && !game.solved) winGame();
+      else if (correct !== N * N) showToast(t().toastFullWrong);
+    }
+  }
+
+  function winGame() {
+    game.solved = true;
+    saveState();
+    playChime("win");
+    updateAll();
+    renderLevels();
+    setTimeout(openModal, 420);
+  }
+
+  function afterChange() {
+    updateAll();
+    saveState();
+  }
+
+  /* ---------- modal ---------- */
+  function updateModalDesc() {
+    if (!game) return;
+    var d = t();
+    var kind = game.isDaily ? d.kindDaily.replace("{d}", fmtShort(new Date())) : d.kindPractice;
+    elModalDesc.textContent = d.modalDesc(d.levelFull(game.level), kind, game.hintsUsed);
+  }
+  function openModal() {
+    updateModalDesc();
+    elModal.hidden = false;
+    try { elModalNext.focus(); } catch (e) {}
+  }
+  function closeModal() {
+    elModal.hidden = true;
+  }
+
+  /* ---------- print ---------- */
+  function gridHtml(matrix, N, bh, bw) {
+    var fs = Math.round(425 / N * 0.56);
+    var html = '<div class="p-grid" style="--p-n:' + N + '; font-size:' + fs + 'pt">';
+    for (var r = 0; r < N; r++) {
+      for (var c = 0; c < N; c++) {
+        var cls = "p-cell";
+        if (c === N - 1) cls += " edge-r";
+        else if ((c + 1) % bw === 0) cls += " box-r";
+        if (r === N - 1) cls += " edge-b";
+        else if ((r + 1) % bh === 0) cls += " box-b";
+        var v = matrix[r][c];
+        html += '<div class="' + cls + '">' + (v ? v : "") + "</div>";
+      }
+    }
+    html += "</div>";
+    return html;
+  }
+
+  function buildPrintSheet() {
+    if (!game) return;
+    var d = t(), N = game.N;
+    var kind = game.isDaily ? d.printDaily + " · " + fmtLong(new Date()) : d.printPractice;
+    var title = d.levelFull(game.level) + " — " + kind;
+    var html = "";
+    html += '<section class="p-sheet">';
+    html += '<div class="p-brand">' + d.printBrand + "</div>";
+    html += '<h1 class="p-title">' + title + "</h1>";
+    html += '<p class="p-sub">' + d.printInstruction(N) + "</p>";
+    html += gridHtml(game.givens, N, game.bh, game.bw);
+    html += '<p class="p-foot">' + d.printFoot + "</p>";
+    html += "</section>";
+    if (includeKey) {
+      html += '<section class="p-sheet">';
+      html += '<div class="p-brand">' + d.printBrand + "</div>";
+      html += '<h1 class="p-title">' + d.printAnswerTitle + " — " + d.levelFull(game.level) + "</h1>";
+      html += '<p class="p-sub">' + title + "</p>";
+      html += gridHtml(game.solution, N, game.bh, game.bw);
+      html += '<p class="p-foot">' + d.printFoot + "</p>";
+      html += "</section>";
+    }
+    elPrintSheet.innerHTML = html;
+  }
+
+  function doPrint() {
+    buildPrintSheet();
+    window.print();
+  }
+
+  /* ---------- events ---------- */
+  document.querySelectorAll(".lang-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (btn.dataset.lang === lang) return;
+      lang = btn.dataset.lang;
+      safeSet("sr_sd_lang", lang);
+      applyStaticCopy();
+      renderLevels();
+      updateAll();
+    });
+  });
+
+  elNotesBtn.addEventListener("click", function () {
+    notesMode = !notesMode;
+    elNotesBtn.setAttribute("aria-pressed", notesMode ? "true" : "false");
+    elNotesBtn.textContent = notesMode ? t().notesOn : t().notesOff;
+    showToast(notesMode ? t().toastNotesOn : t().toastNotesOff);
+  });
+  elUndoBtn.addEventListener("click", doUndo);
+  elEraseBtn.addEventListener("click", doErase);
+  elHintBtn.addEventListener("click", doHint);
+  elCheckBtn.addEventListener("click", doCheck);
+  elDailyBtn.addEventListener("click", loadDaily);
+  elNewBtn.addEventListener("click", newPuzzle);
+  elPrintBtn.addEventListener("click", doPrint);
+  elPrintKeyChk.addEventListener("change", function () {
+    includeKey = elPrintKeyChk.checked;
+    safeSet("sr_sd_print_key", includeKey ? "1" : "0");
+  });
+  elMistakesBtn.addEventListener("click", function () {
+    showMistakes = !showMistakes;
+    safeSet("sr_sd_mistakes", showMistakes ? "1" : "0");
+    updateAll();
+  });
+  elFontMinus.addEventListener("click", function () {
+    if (scaleIdx > 0) { scaleIdx--; safeSet("sr_sd_scale", String(scaleIdx)); fitFont(); }
+  });
+  elFontPlus.addEventListener("click", function () {
+    if (scaleIdx < SCALES.length - 1) { scaleIdx++; safeSet("sr_sd_scale", String(scaleIdx)); fitFont(); }
+  });
+  elModalNext.addEventListener("click", function () { closeModal(); newPuzzle(); });
+  elModalClose.addEventListener("click", closeModal);
+  elModal.addEventListener("click", function (e) { if (e.target === elModal) closeModal(); });
+
+  document.addEventListener("keydown", function (e) {
+    if (elModal.hidden === false) {
+      if (e.key === "Escape") { closeModal(); }
+      return;
+    }
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    if (e.ctrlKey || e.metaKey || e.altKey) {
+      if ((e.ctrlKey || e.metaKey) && (e.key === "z" || e.key === "Z")) { e.preventDefault(); doUndo(); }
+      return;
+    }
+    var k = e.key;
+    if (/^[1-9]$/.test(k)) {
+      var digit = parseInt(k, 10);
+      if (game && digit <= game.N) { e.preventDefault(); inputDigit(digit); }
+      return;
+    }
+    if (k === "Backspace" || k === "Delete" || k === "0") { e.preventDefault(); doErase(); return; }
+    if (k === "ArrowUp" || k === "ArrowDown" || k === "ArrowLeft" || k === "ArrowRight") {
+      if (!game) return;
+      e.preventDefault();
+      var N = game.N;
+      var r = selected ? selected.r : 0, c = selected ? selected.c : 0;
+      if (k === "ArrowUp") r = Math.max(0, r - 1);
+      if (k === "ArrowDown") r = Math.min(N - 1, r + 1);
+      if (k === "ArrowLeft") c = Math.max(0, c - 1);
+      if (k === "ArrowRight") c = Math.min(N - 1, c + 1);
+      selected = { r: r, c: c };
+      updateAll();
+      return;
+    }
+    if (k === "n" || k === "N") { e.preventDefault(); elNotesBtn.click(); return; }
+    if (k === "h" || k === "H") { e.preventDefault(); doHint(); return; }
+    if (k === "c" || k === "C") { e.preventDefault(); doCheck(); return; }
+    if (k === "Escape") { selected = null; updateAll(); }
+  });
+
+  window.addEventListener("resize", function () { fitFont(); });
+  window.addEventListener("beforeprint", buildPrintSheet);
+
+  /* ---------- boot ---------- */
+  applyStaticCopy();
+  loadLevel(currentLevel);
+  fitFont();
+})();
+</script>
+</body>
+</html>

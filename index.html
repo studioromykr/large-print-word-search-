@@ -161,6 +161,59 @@ body {
   white-space: nowrap;
 }
 
+/* shared game tabs (Word Search · Sudoku · Kids Shapes) */
+.site-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--ground-deep);
+  border: 1px solid var(--tray-edge);
+  border-radius: 14px;
+  padding: 4px;
+}
+
+.site-tab {
+  flex: 1 1 0;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink-muted);
+  padding: 4px 6px;
+  text-align: center;
+  white-space: nowrap;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.site-tab:hover { color: var(--ink-on-ground); }
+
+.site-tab.active {
+  background: var(--tile-bg);
+  color: var(--tile-ink);
+  box-shadow: 0 3px 10px rgba(18, 30, 24, 0.22);
+}
+
+.store-mini {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding-top: 9px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.24);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.store-mini a {
+  color: #FFE18A;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .themes {
   display: flex;
   gap: 6px;
@@ -682,7 +735,7 @@ body {
 
 @media print {
   body { background: #FFFFFF !important; color: #000000 !important; padding: 16mm !important; }
-  .themes, .controls, .toast, .celebrate, .store-card, .top-right, .footer { display: none !important; }
+  .themes, .site-tabs, .controls, .toast, .celebrate, .store-card, .top-right, .footer { display: none !important; }
   .main-layout { display: block !important; }
   .board-tray { background: #FFFFFF !important; border: 2px solid #000000 !important; box-shadow: none !important; padding: 14px !important; margin-bottom: 18px; }
   .board-hint-line { color: #000000 !important; }
@@ -711,6 +764,12 @@ body {
     </div>
   </header>
   <p class="print-only-title" id="printThemeTitle"></p>
+
+  <nav class="site-tabs" aria-label="Free puzzles">
+    <a class="site-tab active" href="./" aria-current="page" data-tab="ws">Word Search</a>
+    <a class="site-tab" href="sudoku.html" data-tab="sudoku">Sudoku</a>
+    <a class="site-tab" href="kids.html" data-tab="kids">Kids Shapes</a>
+  </nav>
 
   <nav class="themes" id="themesNav" aria-label="Themes"></nav>
 
@@ -767,6 +826,11 @@ body {
           <a class="link-btn etsy" id="etsyListingBtn" href="https://www.etsy.com/listing/4648122803" target="_blank" rel="noopener noreferrer">Get 100-Puzzle PDF</a>
           <a class="link-btn" id="visitShopBtn" href="https://www.etsy.com/shop/StudioRomyKR" target="_blank" rel="noopener noreferrer">Visit Shop</a>
         </div>
+        <div class="store-mini">
+          <span id="miniLabel">Also try:</span>
+          <a href="sudoku.html" id="miniSudoku">Large Print Sudoku</a>
+          <a href="https://www.etsy.com/listing/4652415611/shaped-word-search-ages-4-6-40-lowercase" target="_blank" rel="noopener noreferrer" id="miniKids">Kids 40 Shaped Puzzles ($3.90)</a>
+        </div>
       </section>
     </aside>
   </main>
@@ -798,6 +862,10 @@ body {
       progressLabel: (f, t, onlyEx) => onlyEx ? `EX 1 · ${t - f} left` : `${f} / ${t} found`,
       storeBtn: "Get 100 Printable Puzzles ($6.90 · Etsy)",
       storeNote: "Instant PDF download · Full solutions included",
+      tabs: { ws: "Word Search", sudoku: "Sudoku", kids: "Kids Shapes" },
+      miniLabel: "Also try:",
+      miniSudoku: "Large Print Sudoku",
+      miniKids: "Kids 40 Shaped Puzzles ($3.90)",
       storeTitle: "Want 100 Large Print Puzzles to Print?",
       storeDesc: "Enjoy our Cozy Days collection — 130 crisp printable pages designed for relaxed reading, memory activity, and thoughtful gifting.",
       etsyListingBtn: "Get 100-Puzzle PDF",
@@ -839,6 +907,10 @@ body {
       progressLabel: (f, t, onlyEx) => onlyEx ? `예시 1 · ${t - f}개 남음` : `${f} / ${t} 찾음`,
       storeBtn: "인쇄용 100판 PDF 보기 ($6.90 · 엣시)",
       storeNote: "즉시 다운로드 PDF · 정답지 포함",
+      tabs: { ws: "단어찾기", sudoku: "스도쿠", kids: "어린이 모양" },
+      miniLabel: "함께 즐기기:",
+      miniSudoku: "큰글씨 스도쿠",
+      miniKids: "어린이 모양 40판 ($3.90)",
       storeTitle: "종이로 인쇄해 푸는 100판 묶음",
       storeDesc: "Cozy Days 시니어 큰글씨 워드서치 — 130쪽 깔끔한 인쇄용 PDF로 부모님 선물이나 두뇌 활동용으로 딱이에요.",
       etsyListingBtn: "100판 PDF 보러가기",
@@ -926,6 +998,9 @@ body {
   const elEtsyListingBtn = document.getElementById("etsyListingBtn");
   const elVisitShopBtn = document.getElementById("visitShopBtn");
   const elPrintBtn = document.getElementById("printBtn");
+  const elMiniLabel = document.getElementById("miniLabel");
+  const elMiniSudoku = document.getElementById("miniSudoku");
+  const elMiniKids = document.getElementById("miniKids");
 
   function t() { return DATA[lang]; }
 
@@ -977,6 +1052,10 @@ body {
     elEtsyListingBtn.textContent = d.etsyListingBtn;
     elVisitShopBtn.textContent = d.visitShopBtn;
     elCelebrateTitle.textContent = d.celebrateTitle;
+    document.querySelectorAll(".site-tab").forEach((a) => { a.textContent = d.tabs[a.dataset.tab]; });
+    elMiniLabel.textContent = d.miniLabel;
+    elMiniSudoku.textContent = d.miniSudoku;
+    elMiniKids.textContent = d.miniKids;
     elSizeBtn.textContent = bigMode ? d.sizeNormal : d.sizeBigger;
     document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
   }
